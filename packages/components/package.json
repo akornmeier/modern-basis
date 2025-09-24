@@ -32,7 +32,9 @@
     "@rollup/plugin-node-resolve": "latest",
     "@rollup/plugin-typescript": "latest",
     "@web/rollup-plugin-copy": "latest",
+    "jsdom": "latest",
     "rollup": "latest",
+    "tslib": "latest",
     "typescript": "^5.5.0",
     "vitest": "latest"
   }

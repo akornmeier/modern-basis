@@ -1,15 +1,16 @@
-import { expect, describe, it, beforeEach } from 'vitest';
-import type { ButtonVariant, ButtonSize, ButtonState } from '../types';
+import { expect, describe, it, beforeEach, afterEach } from 'vitest';
+import type { ButtonVariant, ButtonSize } from '../types';
 
-// Import the component that doesn't exist yet - this will fail as expected in TDD
-import { ModernButton } from '../button';
+// Import the component
+import { ModernButton } from '../button.js';
 
 describe('ModernButton Component', () => {
   let element: ModernButton;
 
-  beforeEach(() => {
+  beforeEach(async () => {
     element = new ModernButton();
     document.body.appendChild(element);
+    await element.updateComplete;
   });
 
   afterEach(() => {
@@ -50,8 +51,9 @@ describe('ModernButton Component', () => {
     const variants: ButtonVariant[] = ['primary', 'secondary', 'accent', 'neutral', 'ghost', 'link'];
 
     variants.forEach(variant => {
-      it(`should support ${variant} variant`, () => {
+      it(`should support ${variant} variant`, async () => {
         element.variant = variant;
+        await element.updateComplete;
         expect(element.variant).toBe(variant);
         expect(element.getAttribute('variant')).toBe(variant);
       });
@@ -67,8 +69,9 @@ describe('ModernButton Component', () => {
     const sizes: ButtonSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 
     sizes.forEach(size => {
-      it(`should support ${size} size`, () => {
+      it(`should support ${size} size`, async () => {
         element.size = size;
+        await element.updateComplete;
         expect(element.size).toBe(size);
         expect(element.getAttribute('size')).toBe(size);
       });
@@ -139,8 +142,8 @@ describe('ModernButton Component', () => {
     });
 
     it('should support aria-label', () => {
-      element.setAttribute('aria-label', 'Custom label');
-      expect(element.getAttribute('aria-label')).toBe('Custom label');
+      element.ariaLabelText = 'Custom label';
+      expect(element.ariaLabelText).toBe('Custom label');
     });
 
     it('should indicate loading state to screen readers', () => {
@@ -157,13 +160,16 @@ describe('ModernButton Component', () => {
   describe('Performance Requirements', () => {
     it('should render within performance budget', async () => {
       const startTime = performance.now();
-      element = new ModernButton();
-      document.body.appendChild(element);
-      await element.updateComplete;
+      const newElement = new ModernButton();
+      document.body.appendChild(newElement);
+      await newElement.updateComplete;
       const renderTime = performance.now() - startTime;
       
       // Constitutional requirement: <50ms render time
       expect(renderTime).toBeLessThan(50);
+      
+      // Cleanup
+      document.body.removeChild(newElement);
     });
 
     it('should have minimal memory footprint', () => {
