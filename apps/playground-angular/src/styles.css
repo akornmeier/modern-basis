@@ -1,0 +1,63 @@
+/* Import Modern Basis design tokens */
+@import '@modern-basis/tokens/css';
+
+/* Global styles */
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--base-100, #ffffff);
+  color: var(--base-content, #1f2937);
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.section {
+  margin-bottom: 3rem;
+  padding: 2rem 0;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.demo-card {
+  padding: 2rem;
+  border: 1px solid var(--neutral-200, #e5e7eb);
+  border-radius: var(--radius-lg, 0.5rem);
+  background: var(--base-100, #ffffff);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.button-showcase {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.code-sample {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: var(--radius-md, 0.375rem);
+  font-family: 'Monaco', 'Menlo', monospace;
+  font-size: 0.875rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}

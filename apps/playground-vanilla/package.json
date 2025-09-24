@@ -1,0 +1,18 @@
+{
+  "name": "@modern-basis/playground-vanilla",
+  "version": "0.1.0",
+  "description": "Vanilla HTML playground for Modern Basis components",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@modern-basis/components": "workspace:*",
+    "@modern-basis/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^7.1.7"
+  }
+}

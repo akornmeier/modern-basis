@@ -1,0 +1,23 @@
+{
+  "name": "@modern-basis/playground-vue",
+  "version": "0.1.0",
+  "description": "Vue playground for Modern Basis components",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3002",
+    "build": "vue-tsc && vite build",
+    "preview": "vite preview --port 3002"
+  },
+  "dependencies": {
+    "vue": "^3.4.0",
+    "@modern-basis/vue": "workspace:*",
+    "@modern-basis/components": "workspace:*",
+    "@modern-basis/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "typescript": "~5.4.0",
+    "vite": "^7.1.7",
+    "vue-tsc": "^2.0.0"
+  }
+}
