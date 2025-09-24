@@ -1,0 +1,9 @@
+packages:
+  # Core design system packages
+  - 'packages/*'
+  
+  # Demo applications
+  - 'apps/*'
+  
+  # Shared tools and configuration
+  - 'tools/*'

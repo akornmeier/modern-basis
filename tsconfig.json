@@ -1,0 +1,14 @@
+{
+  "extends": "./tools/config/tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "rootDir": "."
+  },
+  "references": [
+    { "path": "./packages/tokens" },
+    { "path": "./packages/components" },
+    { "path": "./packages/angular" },
+    { "path": "./packages/vue" },
+    { "path": "./packages/storybook" }
+  ]
+}

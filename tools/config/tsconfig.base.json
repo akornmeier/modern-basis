@@ -1,0 +1,80 @@
+{
+  "compilerOptions": {
+    // Language and Module
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "allowImportingTsExtensions": false,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    
+    // Emit
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "removeComments": false,
+    "importHelpers": true,
+    "downlevelIteration": true,
+    
+    // Type Checking - Constitutional compliance (strict mode)
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    
+    // Additional Checks
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": false,
+    
+    // Interop Constraints
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    
+    // Experimental
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "useDefineForClassFields": false,
+    
+    // Monorepo path mapping
+    "baseUrl": ".",
+    "paths": {
+      "@modern-basis/tokens": ["./packages/tokens/src"],
+      "@modern-basis/tokens/*": ["./packages/tokens/src/*"],
+      "@modern-basis/components": ["./packages/components/src"],
+      "@modern-basis/components/*": ["./packages/components/src/*"],
+      "@modern-basis/angular": ["./packages/angular/src"],
+      "@modern-basis/angular/*": ["./packages/angular/src/*"],
+      "@modern-basis/vue": ["./packages/vue/src"],
+      "@modern-basis/vue/*": ["./packages/vue/src/*"],
+      "@/*": ["./src/*"],
+      "~/*": ["./*"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*",
+    "apps/*/src/**/*",
+    "tools/**/*",
+    "types/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "coverage",
+    "storybook-static",
+    "**/*.test.ts",
+    "**/*.spec.ts"
+  ]
+}

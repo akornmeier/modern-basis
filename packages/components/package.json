@@ -1,0 +1,39 @@
+{
+  "name": "@modern-basis/components",
+  "version": "0.1.0",
+  "description": "Lit web components for Modern Basis design system",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "customElements": "./dist/custom-elements.json",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "custom-elements.json"
+  ],
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c --watch",
+    "test": "vitest",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "lit": "^3.0.0",
+    "@modern-basis/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "latest",
+    "@rollup/plugin-typescript": "latest",
+    "@web/rollup-plugin-copy": "latest",
+    "rollup": "latest",
+    "typescript": "^5.5.0",
+    "vitest": "latest"
+  }
+}

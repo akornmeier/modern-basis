@@ -1,0 +1,32 @@
+{
+  "name": "@modern-basis/tokens",
+  "version": "0.1.0",
+  "description": "Design tokens for Modern Basis design system",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./css": "./dist/tokens.css",
+    "./scss": "./dist/tokens.scss"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "tsdown": "latest",
+    "typescript": "^5.5.0",
+    "vitest": "latest"
+  }
+}
