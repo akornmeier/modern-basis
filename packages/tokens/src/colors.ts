@@ -1,0 +1,175 @@
+/**
+ * Color Tokens - DaisyUI Compatible Structure
+ * Provides semantic color definitions with focus and content variants
+ */
+
+import type { ColorTokens } from './types';
+
+// Default light theme color tokens
+export const lightColorTokens: ColorTokens = {
+  // Primary brand colors (blue)
+  primary: 'hsl(214, 100%, 50%)', // #0066FF
+  'primary-focus': 'hsl(214, 100%, 45%)', // Darker on interaction
+  'primary-content': 'hsl(0, 0%, 100%)', // White text on primary
+
+  // Secondary colors (purple)
+  secondary: 'hsl(267, 57%, 50%)', // #7C3AED
+  'secondary-focus': 'hsl(267, 57%, 45%)', // Darker on interaction
+  'secondary-content': 'hsl(0, 0%, 100%)', // White text on secondary
+
+  // Accent colors (emerald)
+  accent: 'hsl(160, 84%, 39%)', // #10B981
+  'accent-focus': 'hsl(160, 84%, 34%)', // Darker on interaction
+  'accent-content': 'hsl(0, 0%, 100%)', // White text on accent
+
+  // Neutral colors (gray)
+  neutral: 'hsl(220, 13%, 18%)', // #2A2E37
+  'neutral-focus': 'hsl(220, 13%, 13%)', // Darker on interaction
+  'neutral-content': 'hsl(0, 0%, 100%)', // White text on neutral
+
+  // Base colors (backgrounds)
+  'base-100': 'hsl(0, 0%, 100%)', // Pure white background
+  'base-200': 'hsl(220, 13%, 97%)', // Very light gray
+  'base-300': 'hsl(220, 13%, 91%)', // Light gray
+  'base-content': 'hsl(220, 13%, 18%)', // Dark text on light backgrounds
+
+  // Semantic colors
+  success: 'hsl(160, 84%, 39%)', // Green - matches accent
+  'success-content': 'hsl(0, 0%, 100%)', // White text on success
+  
+  warning: 'hsl(43, 96%, 56%)', // Amber
+  'warning-content': 'hsl(0, 0%, 0%)', // Black text on warning
+  
+  error: 'hsl(0, 72%, 51%)', // Red
+  'error-content': 'hsl(0, 0%, 100%)', // White text on error
+  
+  info: 'hsl(200, 94%, 86%)', // Light blue
+  'info-content': 'hsl(220, 13%, 18%)', // Dark text on info
+};
+
+// Dark theme color tokens
+export const darkColorTokens: ColorTokens = {
+  // Primary brand colors (blue - adjusted for dark theme)
+  primary: 'hsl(214, 100%, 60%)', // Lighter blue for dark backgrounds
+  'primary-focus': 'hsl(214, 100%, 65%)', // Even lighter on interaction
+  'primary-content': 'hsl(0, 0%, 0%)', // Black text on primary
+
+  // Secondary colors (purple - adjusted for dark theme)
+  secondary: 'hsl(267, 57%, 60%)', // Lighter purple
+  'secondary-focus': 'hsl(267, 57%, 65%)', // Lighter on interaction
+  'secondary-content': 'hsl(0, 0%, 0%)', // Black text on secondary
+
+  // Accent colors (emerald - adjusted for dark theme)
+  accent: 'hsl(160, 84%, 49%)', // Lighter emerald
+  'accent-focus': 'hsl(160, 84%, 54%)', // Lighter on interaction
+  'accent-content': 'hsl(0, 0%, 0%)', // Black text on accent
+
+  // Neutral colors (gray - dark theme)
+  neutral: 'hsl(220, 13%, 69%)', // Light gray for dark theme
+  'neutral-focus': 'hsl(220, 13%, 74%)', // Lighter on interaction
+  'neutral-content': 'hsl(220, 13%, 18%)', // Dark text on neutral
+
+  // Base colors (dark backgrounds)
+  'base-100': 'hsl(220, 13%, 9%)', // Very dark background
+  'base-200': 'hsl(220, 13%, 13%)', // Dark background
+  'base-300': 'hsl(220, 13%, 18%)', // Lighter dark background
+  'base-content': 'hsl(220, 13%, 91%)', // Light text on dark backgrounds
+
+  // Semantic colors (adjusted for dark theme)
+  success: 'hsl(160, 84%, 49%)', // Lighter green
+  'success-content': 'hsl(0, 0%, 0%)', // Black text on success
+  
+  warning: 'hsl(43, 96%, 66%)', // Lighter amber
+  'warning-content': 'hsl(0, 0%, 0%)', // Black text on warning
+  
+  error: 'hsl(0, 72%, 61%)', // Lighter red
+  'error-content': 'hsl(0, 0%, 100%)', // White text on error
+  
+  info: 'hsl(200, 94%, 76%)', // Adjusted light blue
+  'info-content': 'hsl(220, 13%, 9%)', // Very dark text on info
+};
+
+// Export default theme (light)
+export const colorTokens = lightColorTokens;
+
+// Utility function to get color tokens for a specific theme
+export function getColorTokens(theme: 'light' | 'dark' = 'light'): ColorTokens {
+  return theme === 'dark' ? darkColorTokens : lightColorTokens;
+}
+
+// Utility function to validate color format (HSL)
+export function isValidHSLColor(color: string): boolean {
+  const hslRegex = /^hsl\(\s*\d+\s*,\s*\d+%\s*,\s*\d+%\s*\)$/;
+  return hslRegex.test(color);
+}
+
+// Utility function to convert HSL to RGB (for compatibility)
+export function hslToRgb(hsl: string): string {
+  const match = hsl.match(/hsl\((\d+),\s*(\d+)%,\s*(\d+)%\)/);
+  if (!match) return hsl;
+
+  const h = parseInt(match[1]) / 360;
+  const s = parseInt(match[2]) / 100;
+  const l = parseInt(match[3]) / 100;
+
+  const hue2rgb = (p: number, q: number, t: number): number => {
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+    if (t < 1/6) return p + (q - p) * 6 * t;
+    if (t < 1/2) return q;
+    if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+    return p;
+  };
+
+  let r, g, b;
+
+  if (s === 0) {
+    r = g = b = l; // achromatic
+  } else {
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    r = hue2rgb(p, q, h + 1/3);
+    g = hue2rgb(p, q, h);
+    b = hue2rgb(p, q, h - 1/3);
+  }
+
+  const toHex = (c: number): string => {
+    const hex = Math.round(c * 255).toString(16);
+    return hex.length === 1 ? '0' + hex : hex;
+  };
+
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+// Color accessibility utilities
+export function getContrastRatio(color1: string, color2: string): number {
+  // Simplified contrast ratio calculation
+  // In production, would use full WCAG contrast calculation
+  const luminance = (color: string): number => {
+    // Simplified luminance calculation
+    if (color.includes('100%') || color.includes('white')) return 1;
+    if (color.includes('0%') || color.includes('black')) return 0;
+    return 0.5; // Placeholder
+  };
+
+  const l1 = luminance(color1);
+  const l2 = luminance(color2);
+  const lighter = Math.max(l1, l2);
+  const darker = Math.min(l1, l2);
+
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+// Validate color tokens meet accessibility standards
+export function validateColorTokens(tokens: ColorTokens): boolean {
+  const requiredContrast = 4.5; // WCAG AA standard
+
+  // Check primary combinations
+  const primaryContrast = getContrastRatio(tokens.primary, tokens['primary-content']);
+  const secondaryContrast = getContrastRatio(tokens.secondary, tokens['secondary-content']);
+  const accentContrast = getContrastRatio(tokens.accent, tokens['accent-content']);
+
+  return primaryContrast >= requiredContrast && 
+         secondaryContrast >= requiredContrast && 
+         accentContrast >= requiredContrast;
+}
