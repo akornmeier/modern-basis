@@ -93,17 +93,17 @@
 - [x] T037 [P] Angular demo application in apps/playground-angular/
 - [x] T038 [P] Vue demo application in apps/playground-vue/
 
-## Phase 3.8: Build System Integration
-- [ ] T039 Turborepo configuration with build dependencies in turbo.json
-- [ ] T040 [P] Bundle analysis tools in tools/build/analyze-bundle.js
-- [ ] T041 [P] Performance monitoring setup in tools/testing/
-- [ ] T042 pnpm workspace configuration and scripts
+## Phase 3.8: Build System Integration ✅
+- [x] T039 Turborepo configuration with build dependencies in turbo.json
+- [x] T040 [P] Bundle analysis tools in tools/build/analyze-bundle.js
+- [x] T041 [P] Performance monitoring setup in tools/testing/
+- [x] T042 pnpm workspace configuration and scripts
 
-## Phase 3.9: Testing Infrastructure
-- [ ] T043 [P] Web Test Runner configuration in tools/testing/web-test-runner.config.js
-- [ ] T044 [P] Accessibility testing utilities in tools/testing/a11y-testing.ts
-- [ ] T045 [P] Cross-browser testing setup for Playwright integration
-- [ ] T046 Visual regression testing configuration with Storybook
+## Phase 3.9: Testing Infrastructure ✅
+- [x] T043 [P] Web Test Runner configuration in tools/testing/web-test-runner.config.js
+- [x] T044 [P] Accessibility testing utilities in tools/testing/a11y-testing.ts
+- [x] T045 [P] Cross-browser testing setup for Playwright integration
+- [x] T046 Visual regression testing configuration with Storybook
 
 ## Phase 3.10: Polish
 - [ ] T047 [P] Unit tests for design token utilities in packages/tokens/tests/

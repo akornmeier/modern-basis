@@ -1,31 +1,91 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalDependencies": ["**/.env.*local"],
+  "globalDependencies": ["**/.env.*local", "pnpm-workspace.yaml"],
+  "globalEnv": ["NODE_ENV", "CI"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "storybook-static/**"],
-      "env": ["NODE_ENV"]
+      "outputs": [
+        "dist/**",
+        ".next/**",
+        "!.next/cache/**",
+        "storybook-static/**",
+        "custom-elements.json"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.test.ts",
+        "!**/*.spec.ts",
+        "!**/tests/**",
+        "!**/*.stories.ts"
+      ],
+      "env": ["NODE_ENV", "BUILD_ENV"]
+    },
+    "build:ts": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**/*.js", "dist/**/*.d.ts"],
+      "inputs": ["src/**/*.ts", "tsconfig.json", "tsconfig.build.json"]
+    },
+    "build:css": {
+      "dependsOn": ["build:ts"],
+      "outputs": ["dist/**/*.css", "dist/**/*.scss"],
+      "inputs": ["src/**/*.ts", "scripts/**/*.js"]
     },
     "dev": {
+      "dependsOn": ["^build"],
       "cache": false,
       "persistent": true
     },
     "test": {
-      "dependsOn": ["build"],
+      "dependsOn": ["^build"],
+      "outputs": ["coverage/**", "test-results/**"],
+      "inputs": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.vue",
+        "tests/**/*.ts",
+        "**/*.test.ts",
+        "**/*.spec.ts",
+        "vitest.config.ts",
+        "vitest.config.js"
+      ]
+    },
+    "test:unit": {
+      "dependsOn": ["^build"],
       "outputs": ["coverage/**"],
-      "inputs": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue", "tests/**/*.ts", "**/*.test.ts", "**/*.spec.ts"]
+      "inputs": ["src/**/*.ts", "**/*.test.ts", "vitest.config.*"]
+    },
+    "test:integration": {
+      "dependsOn": ["build"],
+      "outputs": ["test-results/**"],
+      "inputs": ["tests/**/*.ts", "src/**/*.ts"]
     },
     "lint": {
       "dependsOn": ["^build"],
-      "outputs": []
+      "outputs": [".eslintcache"],
+      "inputs": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.vue",
+        "tests/**/*.ts",
+        ".eslintrc.*",
+        "eslint.config.*"
+      ]
     },
     "type-check": {
       "dependsOn": ["^build"],
-      "outputs": []
+      "outputs": [],
+      "inputs": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.vue",
+        "tsconfig.json",
+        "tsconfig.*.json"
+      ]
     },
     "format": {
-      "outputs": []
+      "outputs": [],
+      "inputs": ["**/*.ts", "**/*.tsx", "**/*.vue", "**/*.js", ".prettierrc.*"]
     },
     "clean": {
       "cache": false
@@ -33,10 +93,57 @@
     "storybook": {
       "dependsOn": ["^build"],
       "cache": false,
-      "persistent": true
+      "persistent": true,
+      "inputs": [
+        "src/**/*.ts",
+        "stories/**/*.ts",
+        "stories/**/*.stories.*",
+        ".storybook/**/*"
+      ]
     },
     "build-storybook": {
       "dependsOn": ["^build"],
+      "outputs": ["storybook-static/**"],
+      "inputs": [
+        "src/**/*.ts",
+        "stories/**/*.ts",
+        "stories/**/*.stories.*",
+        ".storybook/**/*"
+      ]
+    },
+    "analyze": {
+      "dependsOn": ["build"],
+      "outputs": ["bundle-analysis/**"],
+      "inputs": ["dist/**/*"]
+    },
+    "perf": {
+      "dependsOn": ["build"],
+      "outputs": ["performance-reports/**"],
+      "cache": false
+    }
+  },
+  "pipeline": {
+    "@modern-basis/tokens#build": {
+      "outputs": ["dist/**", "custom-elements.json"]
+    },
+    "@modern-basis/components#build": {
+      "dependsOn": ["@modern-basis/tokens#build"],
+      "outputs": ["dist/**", "custom-elements.json"]
+    },
+    "@modern-basis/angular#build": {
+      "dependsOn": ["@modern-basis/components#build"],
+      "outputs": ["dist/**"]
+    },
+    "@modern-basis/vue#build": {
+      "dependsOn": ["@modern-basis/components#build"],
+      "outputs": ["dist/**"]
+    },
+    "@modern-basis/storybook#build-storybook": {
+      "dependsOn": [
+        "@modern-basis/components#build",
+        "@modern-basis/angular#build",
+        "@modern-basis/vue#build"
+      ],
       "outputs": ["storybook-static/**"]
     }
   }
