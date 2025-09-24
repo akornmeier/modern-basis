@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/web-components';
 import { html } from 'lit';
 import type { ButtonVariant, ButtonSize } from '@modern-basis/components';
 
-// This import will fail initially (TDD red phase)
-import '@modern-basis/components/button';
+// Import the web component
+import '@modern-basis/components';
 
 const meta: Meta = {
   title: 'Components/Button',
@@ -50,53 +50,54 @@ export const Default: Story = {
     disabled: false,
     loading: false
   },
-  render: (args) => html`
-    <modern-button
-      variant=${args.variant}
-      size=${args.size}
-      ?disabled=${args.disabled}
-      ?loading=${args.loading}
-      @click=${args.onClick}
-    >
-      Button Text
-    </modern-button>
-  `
+  render: (args) => {
+    return `
+      <modern-button
+        variant="${args.variant}"
+        size="${args.size}"
+        ${args.disabled ? 'disabled' : ''}
+        ${args.loading ? 'loading' : ''}
+      >
+        Button Text
+      </modern-button>
+    `;
+  }
 };
 
 // Variant stories
 export const Primary: Story = {
   args: { variant: 'primary' },
-  render: (args) => html`<modern-button variant=${args.variant}>Primary</modern-button>`
+  render: (args) => `<modern-button variant="${args.variant}">Primary</modern-button>`
 };
 
 export const Secondary: Story = {
   args: { variant: 'secondary' },
-  render: (args) => html`<modern-button variant=${args.variant}>Secondary</modern-button>`
+  render: (args) => `<modern-button variant="${args.variant}">Secondary</modern-button>`
 };
 
 export const Accent: Story = {
   args: { variant: 'accent' },
-  render: (args) => html`<modern-button variant=${args.variant}>Accent</modern-button>`
+  render: (args) => `<modern-button variant="${args.variant}">Accent</modern-button>`
 };
 
 export const Neutral: Story = {
   args: { variant: 'neutral' },
-  render: (args) => html`<modern-button variant=${args.variant}>Neutral</modern-button>`
+  render: (args) => `<modern-button variant="${args.variant}">Neutral</modern-button>`
 };
 
 export const Ghost: Story = {
   args: { variant: 'ghost' },
-  render: (args) => html`<modern-button variant=${args.variant}>Ghost</modern-button>`
+  render: (args) => `<modern-button variant="${args.variant}">Ghost</modern-button>`
 };
 
 export const Link: Story = {
   args: { variant: 'link' },
-  render: (args) => html`<modern-button variant=${args.variant}>Link</modern-button>`
+  render: (args) => `<modern-button variant="${args.variant}">Link</modern-button>`
 };
 
 // Size stories
 export const Sizes: Story = {
-  render: () => html`
+  render: () => `
     <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
       <modern-button size="xs">Extra Small</modern-button>
       <modern-button size="sm">Small</modern-button>
@@ -110,29 +111,29 @@ export const Sizes: Story = {
 // State stories
 export const Disabled: Story = {
   args: { disabled: true },
-  render: (args) => html`
+  render: (args) => `
     <div style="display: flex; gap: 1rem;">
-      <modern-button variant="primary" ?disabled=${args.disabled}>Primary Disabled</modern-button>
-      <modern-button variant="secondary" ?disabled=${args.disabled}>Secondary Disabled</modern-button>
-      <modern-button variant="accent" ?disabled=${args.disabled}>Accent Disabled</modern-button>
+      <modern-button variant="primary" ${args.disabled ? 'disabled' : ''}>Primary Disabled</modern-button>
+      <modern-button variant="secondary" ${args.disabled ? 'disabled' : ''}>Secondary Disabled</modern-button>
+      <modern-button variant="accent" ${args.disabled ? 'disabled' : ''}>Accent Disabled</modern-button>
     </div>
   `
 };
 
 export const Loading: Story = {
   args: { loading: true },
-  render: (args) => html`
+  render: (args) => `
     <div style="display: flex; gap: 1rem;">
-      <modern-button variant="primary" ?loading=${args.loading}>Primary Loading</modern-button>
-      <modern-button variant="secondary" ?loading=${args.loading}>Secondary Loading</modern-button>
-      <modern-button variant="accent" ?loading=${args.loading}>Accent Loading</modern-button>
+      <modern-button variant="primary" ${args.loading ? 'loading' : ''}>Primary Loading</modern-button>
+      <modern-button variant="secondary" ${args.loading ? 'loading' : ''}>Secondary Loading</modern-button>
+      <modern-button variant="accent" ${args.loading ? 'loading' : ''}>Accent Loading</modern-button>
     </div>
   `
 };
 
 // Combination stories
 export const AllVariants: Story = {
-  render: () => html`
+  render: () => `
     <div style="display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
       <modern-button variant="primary">Primary</modern-button>
       <modern-button variant="secondary">Secondary</modern-button>
@@ -145,7 +146,7 @@ export const AllVariants: Story = {
 };
 
 export const AllStates: Story = {
-  render: () => html`
+  render: () => `
     <div style="display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
       <modern-button>Default</modern-button>
       <modern-button disabled>Disabled</modern-button>
@@ -156,44 +157,43 @@ export const AllStates: Story = {
 
 // Interactive stories for testing
 export const InteractiveTest: Story = {
-  render: () => html`
-    <div style="display: flex; gap: 1rem; flex-direction: column; max-width: 300px;">
-      <modern-button 
-        variant="primary" 
-        @click=${() => alert('Primary clicked!')}
-      >
-        Click Me (Primary)
-      </modern-button>
-      
-      <modern-button 
-        variant="secondary" 
-        @click=${() => console.log('Secondary clicked!')}
-      >
-        Console Log (Secondary)
-      </modern-button>
-      
-      <modern-button 
-        variant="accent" 
-        disabled
-        @click=${() => alert('Should not fire!')}
-      >
-        Disabled (Should Not Click)
-      </modern-button>
-      
-      <modern-button 
-        variant="neutral" 
-        loading
-        @click=${() => alert('Should not fire!')}
-      >
-        Loading (Should Not Click)
-      </modern-button>
-    </div>
-  `
+  render: () => {
+    setTimeout(() => {
+      const buttons = document.querySelectorAll('modern-button');
+      buttons.forEach((button, index) => {
+        if (index === 0) {
+          button.addEventListener('click', () => alert('Primary clicked!'));
+        } else if (index === 1) {
+          button.addEventListener('click', () => console.log('Secondary clicked!'));
+        }
+      });
+    }, 100);
+    
+    return `
+      <div style="display: flex; gap: 1rem; flex-direction: column; max-width: 300px;">
+        <modern-button variant="primary">
+          Click Me (Primary)
+        </modern-button>
+        
+        <modern-button variant="secondary">
+          Console Log (Secondary)
+        </modern-button>
+        
+        <modern-button variant="accent" disabled>
+          Disabled (Should Not Click)
+        </modern-button>
+        
+        <modern-button variant="neutral" loading>
+          Loading (Should Not Click)
+        </modern-button>
+      </div>
+    `;
+  }
 };
 
 // Accessibility testing story
 export const AccessibilityTest: Story = {
-  render: () => html`
+  render: () => `
     <div style="display: flex; gap: 1rem; flex-direction: column; max-width: 400px;">
       <modern-button aria-label="Custom aria label">Button with ARIA label</modern-button>
       <modern-button role="button" tabindex="0">Explicit role and tabindex</modern-button>
@@ -205,16 +205,16 @@ export const AccessibilityTest: Story = {
 // Performance testing story
 export const PerformanceTest: Story = {
   render: () => {
-    const buttons = Array.from({ length: 50 }, (_, i) => html`
-      <modern-button 
-        variant=${['primary', 'secondary', 'accent', 'neutral', 'ghost'][i % 5] as ButtonVariant}
-        size=${['xs', 'sm', 'md', 'lg', 'xl'][i % 5] as ButtonSize}
-      >
-        Button ${i + 1}
-      </modern-button>
-    `);
+    const variants = ['primary', 'secondary', 'accent', 'neutral', 'ghost'];
+    const sizes = ['xs', 'sm', 'md', 'lg', 'xl'];
     
-    return html`
+    const buttons = Array.from({ length: 50 }, (_, i) => {
+      const variant = variants[i % 5];
+      const size = sizes[i % 5];
+      return `<modern-button variant="${variant}" size="${size}">Button ${i + 1}</modern-button>`;
+    }).join('');
+    
+    return `
       <div style="display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); max-height: 400px; overflow-y: auto;">
         ${buttons}
       </div>
@@ -225,7 +225,7 @@ export const PerformanceTest: Story = {
 
 // Design token validation story
 export const DesignTokens: Story = {
-  render: () => html`
+  render: () => `
     <div style="display: flex; gap: 2rem; flex-direction: column;">
       <div>
         <h3>Color Tokens (DaisyUI Structure)</h3>
@@ -266,7 +266,7 @@ export const AngularPreview: Story = {
       }
     }
   },
-  render: () => html`
+  render: () => `
     <div style="padding: 1rem; border: 2px dashed #ccc; border-radius: 8px;">
       <h4>Angular Integration Preview</h4>
       <p>In Angular, this will be used as:</p>
@@ -285,7 +285,7 @@ export const VuePreview: Story = {
       }
     }
   },
-  render: () => html`
+  render: () => `
     <div style="padding: 1rem; border: 2px dashed #ccc; border-radius: 8px;">
       <h4>Vue Integration Preview</h4>
       <p>In Vue, this will be used as:</p>

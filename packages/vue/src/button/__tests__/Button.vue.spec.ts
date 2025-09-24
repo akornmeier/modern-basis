@@ -1,5 +1,6 @@
 import { mount, VueWrapper } from '@vue/test-utils';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { ref, computed } from 'vue';
 import Button from '../Button.vue';
 
 // Mock the web component for testing

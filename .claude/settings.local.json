@@ -7,7 +7,8 @@
       "Bash(pnpm run:*)",
       "Bash(pnpm --filter @modern-basis/components run build)",
       "Bash(pnpm --filter @modern-basis/components run test)",
-      "Bash(pnpm --filter @modern-basis/components run test -- --reporter=verbose --run)"
+      "Bash(pnpm --filter @modern-basis/components run test -- --reporter=verbose --run)",
+      "Bash(npm run build:*)"
     ],
     "deny": [],
     "ask": []

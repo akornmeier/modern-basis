@@ -5,7 +5,9 @@
     "rootDir": "./src",
     "composite": true,
     "types": ["node"],
-    "jsx": "preserve"
+    "jsx": "preserve",
+    "jsxImportSource": "vue",
+    "skipLibCheck": true
   },
   "include": [
     "src/**/*"
