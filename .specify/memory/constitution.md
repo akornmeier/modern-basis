@@ -1,50 +1,46 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Version: 1.0.0 -> 1.0.0 (Initial Constitution)
+Added Principles: Design System Compliance, Code Quality Standards, Testing Excellence, UX Consistency, Performance Requirements
+Templates requiring updates: ✅ All templates examined and compatible
+-->
+
+# Modern Basis Design System Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Design System Compliance
+All components and patterns MUST adhere to established design system standards; Components MUST include proper design tokens, accessibility annotations, and usage documentation; No custom styling outside of design system tokens without explicit approval and documentation of rationale.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Code Quality Standards  
+Code MUST pass all linting, type checking, and formatting rules with zero warnings; Functions MUST be single-purpose with clear, testable interfaces; Technical debt MUST be documented, prioritized, and addressed within two sprint cycles; Code complexity metrics MUST stay within established thresholds (cyclomatic complexity ≤10, cognitive complexity ≤15).
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Testing Excellence (NON-NEGOTIABLE)
+TDD mandatory: Component tests written and failing → Design approved → Tests pass → Then component complete; Unit test coverage MUST be ≥90% for utilities and business logic, ≥80% for UI components; Visual regression tests MUST exist for all public-facing components; Integration tests MUST cover all user workflows and accessibility scenarios.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. User Experience Consistency
+All components MUST follow WCAG 2.1 AA accessibility standards; Interaction patterns MUST be consistent across similar components; Loading states, error states, and empty states MUST be designed and implemented for every user interface; User experience MUST be validated with usability testing before release.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Performance Requirements
+Components MUST meet performance budgets: Bundle size <50KB per component, render time <16ms for 60fps; Web Vitals MUST pass: LCP <2.5s, FID <100ms, CLS <0.1; Performance testing MUST be automated and block releases that regress metrics; Critical path optimizations MUST be documented and maintained.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Compliance Framework
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Automated Quality Gates
+Every pull request MUST pass: linting, type checking, unit tests, accessibility tests, performance budgets, visual regression tests; No manual quality checks allowed - all standards enforced via CI/CD pipeline; Failed checks MUST include specific remediation guidance and cannot be overridden without architectural approval.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Documentation Standards  
+Every component MUST include: API documentation with TypeScript interfaces, usage examples in Storybook, accessibility compliance notes, performance characteristics; Breaking changes MUST follow semantic versioning with migration guides; Architecture decisions MUST be documented in ADRs with rationale and trade-offs.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+
+### Design-to-Code Process
+Design specifications MUST include: component specifications, interaction specifications, accessibility requirements, responsive behavior definitions; Implementation MUST be validated against design specifications before code review; Design and development MUST collaborate on component API design before implementation begins.
+
+### Quality Review Process  
+Code reviews MUST verify: adherence to design system principles, test coverage requirements, accessibility compliance, performance impact; Security reviews MUST occur for components handling user data or authentication; Performance reviews MUST occur for components affecting critical user paths.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All development practices are governed by this constitution; Amendments require documentation, impact assessment, and team consensus; Violations must be justified in complexity tracking with migration plan to compliance; Constitution compliance is verified through automated tooling and peer review process; Use `.specify/` documentation framework for all planning and development guidance.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-09-24 | **Last Amended**: 2025-09-24
