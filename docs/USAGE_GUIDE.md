@@ -44,50 +44,67 @@ import '@modern-basis/components';
 
 ### Angular Integration
 
+**Requirements**: Angular 19+ with TypeScript 5.8+
+
 #### 1. Install Dependencies
 
 ```bash
-npm install @modern-basis/tokens @modern-basis/components
+npm install @modern-basis/tokens @modern-basis/angular
 ```
 
-#### 2. Add to Angular Module
+#### 2. Register Web Components & Bootstrap
 
 ```typescript
-// app.module.ts
-import { NgModule } from '@angular/core';
-import { ModernBasisModule } from '@modern-basis/components/angular';
+// main.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { AppComponent } from './app/app.component';
+import '@modern-basis/components'; // Register web components
 
-@NgModule({
-  imports: [
-    ModernBasisModule
-  ]
-})
-export class AppModule {}
+bootstrapApplication(AppComponent);
 ```
 
-#### 3. Add Global Styles
+#### 3. Import Standalone Components
+
+```typescript
+// app.component.ts (or any component)
+import { Component } from '@angular/core';
+import { ButtonComponent } from '@modern-basis/angular';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [ButtonComponent],
+  template: `<mb-button>Click me!</mb-button>`
+})
+export class AppComponent {}
+```
+
+#### 4. Add Global Styles
 
 ```css
 /* styles.css or angular.json styles array */
 @import '@modern-basis/tokens/dist/all.css';
 ```
 
-#### 4. Use in Components
+#### 5. Use in Components
 
 ```typescript
 // my-component.component.ts
 import { Component } from '@angular/core';
-import type { ButtonVariant } from '@modern-basis/components';
+import { ButtonComponent } from '@modern-basis/angular';
+import type { ButtonVariant } from '@modern-basis/angular';
 
 @Component({
   selector: 'app-my-component',
+  standalone: true,
+  imports: [ButtonComponent],
   template: `
     <div class="card">
       <h1>Welcome to Modern Basis</h1>
       <mb-button
         [variant]="primaryVariant"
         [size]="'lg'"
-        (click)="handleClick()">
+        (buttonClick)="handleClick()">
         Get Started
       </mb-button>
     </div>

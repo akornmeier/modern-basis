@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import type { ButtonVariant, ButtonSize } from '@modern-basis/components';
 
 /**
@@ -6,9 +6,11 @@ import type { ButtonVariant, ButtonSize } from '@modern-basis/components';
  * Provides Angular-specific bindings and integrations
  */
 @Component({
-  selector: 'modern-button',
+  selector: 'mb-button',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <modern-button 
+    <modern-button
       [attr.variant]="variant"
       [attr.size]="size"
       [attr.disabled]="disabled ? '' : null"

@@ -98,10 +98,10 @@ import type {
 
 ```typescript
 // Angular
-import { ModernBasisModule } from '@modern-basis/components/angular';
+import { ButtonComponent } from '@modern-basis/angular';
 
 // Vue
-import { ModernBasisPlugin } from '@modern-basis/components/vue';
+import { ModernBasisPlugin } from '@modern-basis/vue';
 ```
 
 ## Design Tokens API
@@ -346,14 +346,29 @@ type ButtonState =
 
 #### Angular
 
-```typescript
-// app.module.ts
-import { ModernBasisModule } from '@modern-basis/components/angular';
+**Requirements:** Angular 19+ with TypeScript 5.8+
 
-@NgModule({
-  imports: [ModernBasisModule]
+```typescript
+// main.ts - Register web components
+import { bootstrapApplication } from '@angular/platform-browser';
+import { AppComponent } from './app/app.component';
+import '@modern-basis/components'; // Register web components
+
+bootstrapApplication(AppComponent);
+```
+
+```typescript
+// app.component.ts
+import { Component } from '@angular/core';
+import { ButtonComponent } from '@modern-basis/angular';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [ButtonComponent],
+  template: `<mb-button>Click me!</mb-button>`
 })
-export class AppModule {}
+export class AppComponent {}
 
 // component.ts
 @Component({

@@ -7,12 +7,13 @@ import {
   FormGroup,
   Validators,
 } from "@angular/forms";
-import { ButtonModule } from "@modern-basis/angular";
-import type { ButtonSize, ButtonVariant } from "@modern-basis/components";
+import { ButtonComponent } from "@modern-basis/angular";
+import type { ButtonSize, ButtonVariant } from "@modern-basis/angular";
 
 @Component({
   selector: "app-root",
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, ButtonModule],
+  standalone: true,
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, ButtonComponent],
   template: `
     <div class="container">
       <!-- Hero Section -->
@@ -23,20 +24,20 @@ import type { ButtonSize, ButtonVariant } from "@modern-basis/components";
           support
         </p>
         <div class="button-showcase">
-          <modern-button
+          <mb-button
             variant="primary"
             size="lg"
             (buttonClick)="onHeroClick('primary')"
           >
             Get Started
-          </modern-button>
-          <modern-button
+          </mb-button>
+          <mb-button
             variant="secondary"
             size="lg"
             (buttonClick)="onHeroClick('secondary')"
           >
             Learn More
-          </modern-button>
+          </mb-button>
         </div>
       </header>
 
@@ -72,7 +73,7 @@ import type { ButtonSize, ButtonVariant } from "@modern-basis/components";
                   </select>
                 </label>
               </div>
-              <modern-button
+              <mb-button
                 [variant]="selectedVariant"
                 [size]="selectedSize"
                 [disabled]="isDisabled"
@@ -80,13 +81,13 @@ import type { ButtonSize, ButtonVariant } from "@modern-basis/components";
                 (buttonClick)="onDemoClick()"
               >
                 {{ buttonText }}
-              </modern-button>
+              </mb-button>
               <div class="code-sample">
-                &lt;modern-button [variant]="selectedVariant"
-                [size]="selectedSize" [disabled]="isDisabled"
-                [loading]="isLoading" (buttonClick)="onDemoClick()"&gt;
+                &lt;mb-button [variant]="selectedVariant" [size]="selectedSize"
+                [disabled]="isDisabled" [loading]="isLoading"
+                (buttonClick)="onDemoClick()"&gt;
                 {{ buttonText }}
-                &lt;/modern-button&gt;
+                &lt;/mb-button&gt;
               </div>
             </div>
 
@@ -101,19 +102,19 @@ import type { ButtonSize, ButtonVariant } from "@modern-basis/components";
                   <input type="checkbox" [(ngModel)]="isLoading" /> Loading
                 </label>
               </div>
-              <modern-button
+              <mb-button
                 variant="accent"
                 [disabled]="isDisabled"
                 [loading]="isLoading"
                 (buttonClick)="toggleStates()"
               >
                 State Demo
-              </modern-button>
+              </mb-button>
               <div class="code-sample">
                 // Component isDisabled = {{ isDisabled }}; isLoading =
-                {{ isLoading }}; toggleStates() { this.isLoading = true;
-                setTimeout(() => { this.isLoading = false; this.isDisabled =
-                !this.isDisabled; }, 2000); }
+                {{ isLoading }}; toggleStates() &#123; this.isLoading = true;
+                setTimeout(() => &#123; this.isLoading = false; this.isDisabled
+                = !this.isDisabled; &#125;, 2000); &#125;
               </div>
             </div>
           </div>
@@ -181,21 +182,21 @@ import type { ButtonSize, ButtonVariant } from "@modern-basis/components";
               </div>
 
               <div class="form-actions">
-                <modern-button
+                <mb-button
                   type="reset"
                   variant="ghost"
                   (buttonClick)="onReset()"
                 >
                   Reset
-                </modern-button>
-                <modern-button
+                </mb-button>
+                <mb-button
                   type="submit"
                   variant="primary"
                   [disabled]="demoForm.invalid"
                   [loading]="isSubmitting"
                 >
                   {{ isSubmitting ? "Submitting..." : "Submit" }}
-                </modern-button>
+                </mb-button>
               </div>
             </form>
 
@@ -204,10 +205,18 @@ import type { ButtonSize, ButtonVariant } from "@modern-basis/components";
             </div>
 
             <div class="code-sample">
-              // Reactive Form Setup demoForm = this.fb.group({ name: ['',
-              Validators.required], email: ['', [Validators.required,
-              Validators.email]] }); onSubmit() { if (this.demoForm.valid) {
-              this.isSubmitting = true; // Process form... } }
+              <pre><code>// Reactive Form Setup
+demoForm = this.fb.group(&#123;
+  name: ['', Validators.required],
+  email: ['', [Validators.required, Validators.email]]
+&#125;);
+
+onSubmit() &#123;
+  if (this.demoForm.valid) &#123;
+    this.isSubmitting = true;
+    // Process form...
+  &#125;
+&#125;</code></pre>
             </div>
           </div>
         </section>
@@ -220,18 +229,18 @@ import type { ButtonSize, ButtonVariant } from "@modern-basis/components";
               <h3>Click Events</h3>
               <p>Native Angular event binding with custom event details</p>
               <div class="button-showcase">
-                <modern-button
+                <mb-button
                   variant="primary"
                   (buttonClick)="onEventDemo('primary', $event)"
                 >
                   Primary Click
-                </modern-button>
-                <modern-button
+                </mb-button>
+                <mb-button
                   variant="secondary"
                   (buttonClick)="onEventDemo('secondary', $event)"
                 >
                   Secondary Click
-                </modern-button>
+                </mb-button>
               </div>
               <div *ngIf="lastEvent" class="event-info">
                 <strong>Last Event:</strong>
@@ -248,13 +257,13 @@ import type { ButtonSize, ButtonVariant } from "@modern-basis/components";
             <div class="demo-card">
               <h3>Focus Events</h3>
               <p>Focus and blur event handling</p>
-              <modern-button
+              <mb-button
                 variant="accent"
                 (buttonFocus)="onFocus($event)"
                 (buttonBlur)="onBlur($event)"
               >
                 Focus Me
-              </modern-button>
+              </mb-button>
               <div *ngIf="focusState" class="focus-info">
                 Focus State: <strong>{{ focusState }}</strong>
               </div>
@@ -271,28 +280,25 @@ import type { ButtonSize, ButtonVariant } from "@modern-basis/components";
               {{ buttonCount }} buttons rendered with Angular change detection
             </p>
             <div class="performance-controls">
-              <modern-button variant="primary" (buttonClick)="addButtons(10)">
+              <mb-button variant="primary" (buttonClick)="addButtons(10)">
                 Add 10 Buttons
-              </modern-button>
-              <modern-button
-                variant="secondary"
-                (buttonClick)="removeButtons(10)"
-              >
+              </mb-button>
+              <mb-button variant="secondary" (buttonClick)="removeButtons(10)">
                 Remove 10
-              </modern-button>
-              <modern-button variant="ghost" (buttonClick)="clearButtons()">
+              </mb-button>
+              <mb-button variant="ghost" (buttonClick)="clearButtons()">
                 Clear All
-              </modern-button>
+              </mb-button>
             </div>
             <div class="performance-demo" *ngIf="performanceButtons.length > 0">
-              <modern-button
+              <mb-button
                 *ngFor="let btn of performanceButtons; index as i"
                 [variant]="btn.variant"
                 [size]="btn.size"
                 (buttonClick)="onPerformanceButtonClick(i)"
               >
                 Button {{ i + 1 }}
-              </modern-button>
+              </mb-button>
             </div>
             <div *ngIf="renderTime" class="performance-info">
               Last render time: {{ renderTime }}ms
@@ -304,26 +310,26 @@ import type { ButtonSize, ButtonVariant } from "@modern-basis/components";
       <footer class="footer">
         <p>Modern Basis Angular Playground - Showcasing Angular Integration</p>
         <div class="button-showcase">
-          <modern-button
+          <mb-button
             variant="link"
             (buttonClick)="
               openLink('https://github.com/modern-basis/components')
             "
           >
             GitHub
-          </modern-button>
-          <modern-button
+          </mb-button>
+          <mb-button
             variant="link"
             (buttonClick)="openLink('http://localhost:6007')"
           >
             Storybook
-          </modern-button>
-          <modern-button
+          </mb-button>
+          <mb-button
             variant="link"
             (buttonClick)="openLink('http://localhost:3000')"
           >
             Vanilla Demo
-          </modern-button>
+          </mb-button>
         </div>
       </footer>
     </div>

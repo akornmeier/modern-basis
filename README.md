@@ -47,8 +47,10 @@ modern-basis/
 # Design tokens (required)
 npm install @modern-basis/tokens
 
-# Components (optional)
-npm install @modern-basis/components
+# Framework-specific packages
+npm install @modern-basis/angular    # For Angular 19+
+npm install @modern-basis/vue        # For Vue 3+
+npm install @modern-basis/components # For vanilla JS/React
 ```
 
 ### 2. Import Styles
@@ -73,24 +75,36 @@ npm install @modern-basis/components
 <summary><strong>🅰️ Angular</strong></summary>
 
 ```typescript
-// app.module.ts
-import { ModernBasisModule } from '@modern-basis/components/angular';
+// main.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { AppComponent } from './app/app.component';
+import '@modern-basis/components'; // Register web components
 
-@NgModule({
-  imports: [ModernBasisModule]
+bootstrapApplication(AppComponent);
+```
+
+```typescript
+// app.component.ts
+import { Component } from '@angular/core';
+import { ButtonComponent } from '@modern-basis/angular';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [ButtonComponent],
+  template: `
+    <mb-button
+      [variant]="'primary'"
+      [size]="'lg'"
+      (buttonClick)="handleClick()">
+      Angular Button
+    </mb-button>
+  `
 })
-export class AppModule {}
+export class AppComponent {}
 ```
 
-```html
-<!-- component.html -->
-<mb-button
-  [variant]="'primary'"
-  [size]="'lg'"
-  (click)="handleClick()">
-  Angular Button
-</mb-button>
-```
+**Requirements:** Angular 19+ with TypeScript 5.8+
 </details>
 
 <details>

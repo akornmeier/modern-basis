@@ -12,7 +12,7 @@ packages:
 catalog:
   # Shared dependencies across workspace
   lit: ^3.0.0
-  typescript: ^5.5.0
+  typescript: ~5.8.4
   vitest: latest
   rollup: latest
   vite: latest

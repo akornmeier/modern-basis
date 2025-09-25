@@ -8,7 +8,7 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
+      "import": "./dist/fesm2022/modern-basis-angular.mjs",
       "types": "./dist/index.d.ts"
     }
   },
@@ -16,27 +16,30 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsdown",
-    "dev": "tsdown --watch",
+    "build": "ng-packagr -p ng-package.json",
+    "dev": "ng-packagr -p ng-package.json --watch",
     "test": "vitest",
     "type-check": "tsc --noEmit",
     "clean": "rm -rf dist"
   },
+  "dependencies": {
+    "@modern-basis/components": "workspace:*",
+    "tslib": "^2.3.0"
+  },
   "peerDependencies": {
-    "@angular/common": ">=19.0.0",
-    "@angular/core": ">=19.0.0"
+    "@angular/common": "^19.0.0 || ^20.0.0",
+    "@angular/core": "^19.0.0 || ^20.0.0"
   },
   "devDependencies": {
-    "@angular/cli": "^19.2.15",
-    "@angular/common": "^19.2.15",
-    "@angular/compiler-cli": "^19.2.15",
-    "@angular/core": "^19.2.15",
-    "@angular/platform-browser-dynamic": "^19.2.15",
+    "@analogjs/vitest-angular": "^1.9.0",
+    "@angular/common": "^20.3.2",
+    "@angular/compiler": "^20.3.2",
+    "@angular/compiler-cli": "^20.3.2",
+    "@angular/core": "^20.3.2",
     "@types/node": "latest",
     "jsdom": "latest",
-    "tsdown": "latest",
-    "typescript": "^5.5.0",
-    "vitest": "latest",
-    "zone.js": "~0.15.1"
+    "ng-packagr": "^20.3.0",
+    "typescript": "~5.8.4",
+    "vitest": "latest"
   }
 }

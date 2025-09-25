@@ -3,8 +3,7 @@
  */
 
 // Button component exports
-export * from './button/button.component.js';
-export * from './button/button.module.js';
+export * from './button/button.component';
 
 // Re-export types from components package
 export type { ButtonVariant, ButtonSize } from '@modern-basis/components';
