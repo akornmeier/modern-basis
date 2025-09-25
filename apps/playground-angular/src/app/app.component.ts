@@ -5,10 +5,9 @@ import { ButtonModule } from '@modern-basis/angular';
 import type { ButtonSize, ButtonVariant } from '@modern-basis/components';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, ButtonModule],
-  template: `
+    selector: 'app-root',
+    imports: [CommonModule, FormsModule, ReactiveFormsModule, ButtonModule],
+    template: `
     <div class="container">
       <!-- Hero Section -->
       <header class="hero">
@@ -284,7 +283,7 @@ onSubmit() {
       </footer>
     </div>
   `,
-  styles: [`
+    styles: [`
     .hero {
       text-align: center;
       padding: 4rem 0;
