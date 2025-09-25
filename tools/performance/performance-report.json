@@ -1,0 +1,149 @@
+{
+  "timestamp": "2025-09-24T17:05:44.400Z",
+  "bundles": [
+    {
+      "package": "tokens",
+      "size": 78873,
+      "sizeKB": 77.02,
+      "files": [
+        {
+          "path": "index.js",
+          "size": 32719,
+          "sizeKB": 31.95
+        },
+        {
+          "path": "css-exports.js",
+          "size": 31226,
+          "sizeKB": 30.49
+        },
+        {
+          "path": "all.css",
+          "size": 5508,
+          "sizeKB": 5.38
+        },
+        {
+          "path": "tokens.css",
+          "size": 3884,
+          "sizeKB": 3.79
+        },
+        {
+          "path": "tokens-light.css",
+          "size": 1960,
+          "sizeKB": 1.91
+        },
+        {
+          "path": "tokens-dark.css",
+          "size": 1954,
+          "sizeKB": 1.91
+        },
+        {
+          "path": "button.css",
+          "size": 1622,
+          "sizeKB": 1.58
+        }
+      ],
+      "dependencies": [],
+      "treeshakeable": "./dist/index.js"
+    },
+    {
+      "package": "components",
+      "size": 14870,
+      "sizeKB": 14.52,
+      "files": [
+        {
+          "path": "index.js",
+          "size": 14870,
+          "sizeKB": 14.52
+        }
+      ],
+      "dependencies": [
+        "lit",
+        "@modern-basis/tokens"
+      ],
+      "treeshakeable": "./dist/index.js"
+    },
+    {
+      "package": "angular",
+      "size": 3399,
+      "sizeKB": 3.32,
+      "files": [
+        {
+          "path": "index.js",
+          "size": 3399,
+          "sizeKB": 3.32
+        }
+      ],
+      "dependencies": [
+        "@modern-basis/components",
+        "@angular/core",
+        "@angular/common"
+      ],
+      "treeshakeable": "./dist/index.js"
+    },
+    {
+      "package": "vue",
+      "size": 1846,
+      "sizeKB": 1.8,
+      "files": [
+        {
+          "path": "index.js",
+          "size": 1846,
+          "sizeKB": 1.8
+        }
+      ],
+      "dependencies": [
+        "@modern-basis/components",
+        "vue"
+      ],
+      "treeshakeable": "./dist/index.js"
+    },
+    {
+      "package": "storybook",
+      "size": 0,
+      "sizeKB": 0,
+      "files": [],
+      "dependencies": [
+        "@modern-basis/tokens",
+        "@modern-basis/components",
+        "@modern-basis/angular",
+        "@modern-basis/vue"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "component": "mb-button",
+      "renderTime": 0.11,
+      "mountTime": 0.01,
+      "updateTime": 0.01,
+      "memoryUsage": 0.8,
+      "domNodes": 3
+    },
+    {
+      "component": "mb-button-group",
+      "renderTime": 0.05,
+      "mountTime": 0,
+      "updateTime": 0,
+      "memoryUsage": 1.5,
+      "domNodes": 8
+    },
+    {
+      "component": "mb-form",
+      "renderTime": 0.05,
+      "mountTime": 0,
+      "updateTime": 0,
+      "memoryUsage": 2.5,
+      "domNodes": 15
+    }
+  ],
+  "compliance": {
+    "bundleSize": false,
+    "renderTime": true,
+    "memoryUsage": true,
+    "overallPass": false
+  },
+  "recommendations": [
+    "Bundle size optimization needed: 77.02KB exceeds 25KB limit",
+    "Consider: tree-shaking, code splitting, dependency optimization"
+  ]
+}

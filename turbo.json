@@ -121,30 +121,5 @@
       "outputs": ["performance-reports/**"],
       "cache": false
     }
-  },
-  "pipeline": {
-    "@modern-basis/tokens#build": {
-      "outputs": ["dist/**", "custom-elements.json"]
-    },
-    "@modern-basis/components#build": {
-      "dependsOn": ["@modern-basis/tokens#build"],
-      "outputs": ["dist/**", "custom-elements.json"]
-    },
-    "@modern-basis/angular#build": {
-      "dependsOn": ["@modern-basis/components#build"],
-      "outputs": ["dist/**"]
-    },
-    "@modern-basis/vue#build": {
-      "dependsOn": ["@modern-basis/components#build"],
-      "outputs": ["dist/**"]
-    },
-    "@modern-basis/storybook#build-storybook": {
-      "dependsOn": [
-        "@modern-basis/components#build",
-        "@modern-basis/angular#build",
-        "@modern-basis/vue#build"
-      ],
-      "outputs": ["storybook-static/**"]
-    }
   }
 }

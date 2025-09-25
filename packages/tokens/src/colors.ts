@@ -7,10 +7,10 @@ import type { ColorTokens } from './types';
 
 // Default light theme color tokens
 export const lightColorTokens: ColorTokens = {
-  // Primary brand colors (blue)
-  primary: 'hsl(214, 100%, 50%)', // #0066FF
-  'primary-focus': 'hsl(214, 100%, 45%)', // Darker on interaction
-  'primary-content': 'hsl(0, 0%, 100%)', // White text on primary
+  // Primary brand colors (blue) - WCAG AA compliant contrast
+  primary: 'hsl(214, 100%, 42%)', // #0056D6 - Darker for better contrast
+  'primary-focus': 'hsl(214, 100%, 38%)', // Even darker on interaction
+  'primary-content': 'hsl(0, 0%, 100%)', // White text on primary (≥4.5:1 contrast)
 
   // Secondary colors (purple)
   secondary: 'hsl(267, 57%, 50%)', // #7C3AED
@@ -18,8 +18,8 @@ export const lightColorTokens: ColorTokens = {
   'secondary-content': 'hsl(0, 0%, 100%)', // White text on secondary
 
   // Accent colors (emerald)
-  accent: 'hsl(160, 84%, 39%)', // #10B981
-  'accent-focus': 'hsl(160, 84%, 34%)', // Darker on interaction
+  accent: 'hsl(160, 84%, 25%)', // #10B981 - further darkened for WCAG AA compliance
+  'accent-focus': 'hsl(160, 84%, 22%)', // Darker on interaction
   'accent-content': 'hsl(0, 0%, 100%)', // White text on accent
 
   // Neutral colors (gray)
@@ -34,7 +34,7 @@ export const lightColorTokens: ColorTokens = {
   'base-content': 'hsl(220, 13%, 18%)', // Dark text on light backgrounds
 
   // Semantic colors
-  success: 'hsl(160, 84%, 39%)', // Green - matches accent
+  success: 'hsl(160, 84%, 25%)', // Green - further darkened for WCAG AA compliance
   'success-content': 'hsl(0, 0%, 100%)', // White text on success
   
   warning: 'hsl(43, 96%, 56%)', // Amber

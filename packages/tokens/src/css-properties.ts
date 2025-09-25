@@ -92,20 +92,20 @@ export function generateButtonCSS(): string {
   --btn-active-transform: scale(0.98);
 }
 
-/* Button size variants */
+/* Button size variants - WCAG 2.1 AA compliant (≥44px touch targets) */
 :root {
-  --btn-xs-height: 1.5rem;
-  --btn-xs-padding-x: 0.5rem;
-  --btn-xs-padding-y: 0.25rem;
+  --btn-xs-height: 2.75rem; /* 44px minimum for WCAG compliance */
+  --btn-xs-padding-x: 0.75rem;
+  --btn-xs-padding-y: 0.5rem;
   --btn-xs-font-size: var(--font-size-xs);
-  
-  --btn-sm-height: 2rem;
-  --btn-sm-padding-x: 0.75rem;
-  --btn-sm-padding-y: 0.375rem;
+
+  --btn-sm-height: 2.75rem; /* 44px minimum for WCAG compliance */
+  --btn-sm-padding-x: 1rem;
+  --btn-sm-padding-y: 0.5rem;
   --btn-sm-font-size: var(--font-size-sm);
-  
-  --btn-md-height: 2.5rem;
-  --btn-md-padding-x: 1rem;
+
+  --btn-md-height: 2.75rem; /* 44px minimum for WCAG compliance */
+  --btn-md-padding-x: 1.25rem;
   --btn-md-padding-y: 0.5rem;
   --btn-md-font-size: var(--font-size-md);
   

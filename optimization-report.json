@@ -1,0 +1,169 @@
+{
+  "timestamp": "2025-09-24T17:26:12.216Z",
+  "packagesOptimized": 4,
+  "totalSizeBefore": 115252,
+  "totalSizeAfter": 32693,
+  "totalSavings": 82559,
+  "results": [
+    {
+      "package": "tokens",
+      "strategies": [
+        {
+          "success": true,
+          "sizeBefore": 32883,
+          "sizeAfter": 898,
+          "savings": 31985,
+          "errors": [],
+          "files": [
+            "/Users/tk/Code/modern-basis/packages/tokens/dist/index.js",
+            "/Users/tk/Code/modern-basis/packages/tokens/dist/core.js"
+          ]
+        },
+        {
+          "success": true,
+          "sizeBefore": 31882,
+          "sizeAfter": 1281,
+          "savings": 30601,
+          "errors": [],
+          "files": [
+            "/Users/tk/Code/modern-basis/packages/tokens/dist/css-exports.js",
+            "/Users/tk/Code/modern-basis/packages/tokens/dist/css-exports-full.js"
+          ]
+        },
+        {
+          "success": true,
+          "sizeBefore": 15256,
+          "sizeAfter": 12704,
+          "savings": 2552,
+          "errors": [],
+          "files": [
+            "/Users/tk/Code/modern-basis/packages/tokens/dist/tokens.css",
+            "/Users/tk/Code/modern-basis/packages/tokens/dist/tokens-light.css",
+            "/Users/tk/Code/modern-basis/packages/tokens/dist/tokens-dark.css",
+            "/Users/tk/Code/modern-basis/packages/tokens/dist/button.css",
+            "/Users/tk/Code/modern-basis/packages/tokens/dist/all.css"
+          ]
+        }
+      ],
+      "finalSize": 14883,
+      "meetsTarget": true
+    },
+    {
+      "package": "components",
+      "strategies": [
+        {
+          "success": true,
+          "sizeBefore": 14870,
+          "sizeAfter": 898,
+          "savings": 13972,
+          "errors": [],
+          "files": [
+            "/Users/tk/Code/modern-basis/packages/components/dist/index.js",
+            "/Users/tk/Code/modern-basis/packages/components/dist/core.js"
+          ]
+        },
+        {
+          "success": false,
+          "sizeBefore": 0,
+          "sizeAfter": 0,
+          "savings": 0,
+          "errors": [
+            "css-exports.js not found"
+          ],
+          "files": []
+        },
+        {
+          "success": true,
+          "sizeBefore": 0,
+          "sizeAfter": 0,
+          "savings": 0,
+          "errors": [],
+          "files": []
+        }
+      ],
+      "finalSize": 16014,
+      "meetsTarget": true
+    },
+    {
+      "package": "angular",
+      "strategies": [
+        {
+          "success": true,
+          "sizeBefore": 3399,
+          "sizeAfter": 898,
+          "savings": 2501,
+          "errors": [],
+          "files": [
+            "/Users/tk/Code/modern-basis/packages/angular/dist/index.js",
+            "/Users/tk/Code/modern-basis/packages/angular/dist/core.js"
+          ]
+        },
+        {
+          "success": false,
+          "sizeBefore": 0,
+          "sizeAfter": 0,
+          "savings": 0,
+          "errors": [
+            "css-exports.js not found"
+          ],
+          "files": []
+        },
+        {
+          "success": true,
+          "sizeBefore": 0,
+          "sizeAfter": 0,
+          "savings": 0,
+          "errors": [],
+          "files": []
+        }
+      ],
+      "finalSize": 898,
+      "meetsTarget": true
+    },
+    {
+      "package": "vue",
+      "strategies": [
+        {
+          "success": true,
+          "sizeBefore": 1846,
+          "sizeAfter": 898,
+          "savings": 948,
+          "errors": [],
+          "files": [
+            "/Users/tk/Code/modern-basis/packages/vue/dist/index.js",
+            "/Users/tk/Code/modern-basis/packages/vue/dist/core.js"
+          ]
+        },
+        {
+          "success": false,
+          "sizeBefore": 0,
+          "sizeAfter": 0,
+          "savings": 0,
+          "errors": [
+            "css-exports.js not found"
+          ],
+          "files": []
+        },
+        {
+          "success": true,
+          "sizeBefore": 0,
+          "sizeAfter": 0,
+          "savings": 0,
+          "errors": [],
+          "files": []
+        }
+      ],
+      "finalSize": 898,
+      "meetsTarget": true
+    }
+  ],
+  "recommendations": [
+    "tokens: ✅ Meets size requirements (14.5KB)",
+    "components: ✅ Meets size requirements (15.6KB)",
+    "angular: ✅ Meets size requirements (0.9KB)",
+    "vue: ✅ Meets size requirements (0.9KB)",
+    "",
+    "Total optimized size: 31.9KB (saved 80.6KB)",
+    "🎉 All packages now meet constitutional requirements!"
+  ]
+}

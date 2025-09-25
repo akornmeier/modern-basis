@@ -175,7 +175,7 @@ function readPackage(pkg, context) {
   }
 
   // Development tools optimizations
-  if (context.dir.includes('/tools/')) {
+  if (context.dir && context.dir.includes('/tools/')) {
     // Ensure tools have necessary dev dependencies
     pkg.devDependencies = pkg.devDependencies || {};
 

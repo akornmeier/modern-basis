@@ -1,0 +1,161 @@
+{
+  "timestamp": "2025-09-24T17:26:38.920Z",
+  "overallScore": 69,
+  "passedTests": 4,
+  "totalTests": 7,
+  "status": "FAILED",
+  "suites": [
+    {
+      "name": "Build System",
+      "tests": [
+        {
+          "name": "Build System Integration",
+          "passed": true,
+          "score": 70,
+          "details": [
+            "✅ pnpm workspace configuration exists",
+            "✅ Turborepo configuration exists",
+            "✅ tokens package built successfully",
+            "✅ components package built successfully"
+          ],
+          "errors": [
+            "❌ Build command failed: Error: Command failed: pnpm build\nturbo 2.5.8\n\n@modern-basis/playground-angular:build: ERROR: command finished with error: command (/Users/tk/Code/modern-basis/apps/playground-angular) /Users/tk/Library/pnpm/.tools/pnpm/9.7.1/bin/pnpm run build exited (1)\n@modern-basis/playground-angular#build: command (/Users/tk/Code/modern-basis/apps/playground-angular) /Users/tk/Library/pnpm/.tools/pnpm/9.7.1/bin/pnpm run build exited (1)\n ERROR  run failed: command  exited (1)\n"
+          ],
+          "recommendations": []
+        }
+      ],
+      "overallScore": 70,
+      "passed": true
+    },
+    {
+      "name": "Design Tokens",
+      "tests": [
+        {
+          "name": "Design Token Integration",
+          "passed": true,
+          "score": 75,
+          "details": [
+            "✅ tokens.css generated successfully",
+            "✅ tokens-light.css generated successfully",
+            "✅ tokens-dark.css generated successfully",
+            "✅ button.css generated successfully",
+            "✅ all.css generated successfully",
+            "✅ TypeScript types exported correctly",
+            "✅ WCAG compliant colors detected"
+          ],
+          "errors": [
+            "❌ Missing CSS variables: 2/11"
+          ],
+          "recommendations": []
+        }
+      ],
+      "overallScore": 75,
+      "passed": true
+    },
+    {
+      "name": "Component Build",
+      "tests": [
+        {
+          "name": "Component Build Integration",
+          "passed": true,
+          "score": 100,
+          "details": [
+            "✅ Components dist directory exists",
+            "✅ TypeScript declarations generated",
+            "✅ JavaScript output generated",
+            "✅ Package exports configured correctly",
+            "✅ Button component source exists"
+          ],
+          "errors": [],
+          "recommendations": []
+        }
+      ],
+      "overallScore": 100,
+      "passed": true
+    },
+    {
+      "name": "Performance Benchmarks",
+      "tests": [
+        {
+          "name": "Performance Benchmarks",
+          "passed": false,
+          "score": 30,
+          "details": [
+            "✅ Performance benchmark tool exists"
+          ],
+          "errors": [
+            "❌ Performance benchmark execution failed: Error: Command failed: npx tsx tools/performance/benchmark.ts"
+          ],
+          "recommendations": []
+        }
+      ],
+      "overallScore": 30,
+      "passed": false
+    },
+    {
+      "name": "WCAG Compliance",
+      "tests": [
+        {
+          "name": "WCAG 2.1 AA Compliance",
+          "passed": true,
+          "score": 100,
+          "details": [
+            "✅ WCAG compliance tool exists",
+            "✅ Full WCAG 2.1 AA compliance achieved"
+          ],
+          "errors": [],
+          "recommendations": []
+        }
+      ],
+      "overallScore": 100,
+      "passed": true
+    },
+    {
+      "name": "Package Dependencies",
+      "tests": [
+        {
+          "name": "Package Dependencies",
+          "passed": false,
+          "score": 50,
+          "details": [
+            "✅ Essential dependencies: 0/3",
+            "✅ tokens package configured correctly",
+            "✅ components package configured correctly",
+            "✅ Internal package dependencies configured"
+          ],
+          "errors": [],
+          "recommendations": [
+            "⚠️ Consider defining peer dependencies"
+          ]
+        }
+      ],
+      "overallScore": 50,
+      "passed": false
+    },
+    {
+      "name": "TypeScript Integration",
+      "tests": [
+        {
+          "name": "TypeScript Integration",
+          "passed": false,
+          "score": 60,
+          "details": [
+            "✅ Root TypeScript configuration exists",
+            "✅ tokens TypeScript configuration exists",
+            "✅ components TypeScript configuration exists",
+            "✅ Tokens type definitions generated",
+            "✅ Components type definitions generated"
+          ],
+          "errors": [
+            "❌ TypeScript compilation errors found"
+          ],
+          "recommendations": [
+            "⚠️ Fix TypeScript compilation errors"
+          ]
+        }
+      ],
+      "overallScore": 60,
+      "passed": false
+    }
+  ]
+}

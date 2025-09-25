@@ -1,0 +1,22 @@
+{
+  "name": "@modern-basis/performance-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Performance benchmarking and optimization tools",
+  "main": "./benchmark.ts",
+  "scripts": {
+    "benchmark": "tsx benchmark.ts",
+    "benchmark:watch": "tsx watch benchmark.ts",
+    "benchmark:ci": "tsx benchmark.ts --ci"
+  },
+  "dependencies": {
+    "filesize": "^10.1.0",
+    "glob": "^10.3.10"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  }
+}

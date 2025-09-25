@@ -35,6 +35,11 @@
     "test:storybook:ci": "pnpm --filter @modern-basis/storybook test-storybook:ci",
     "analyze": "node tools/build/analyze-bundle.js",
     "analyze:open": "node tools/build/analyze-bundle.js --open",
+    "optimize": "tsx tools/build/optimize-bundles.ts",
+    "wcag": "tsx tools/testing/wcag-compliance.ts",
+    "wcag:report": "tsx tools/testing/wcag-compliance.ts --report",
+    "benchmark": "pnpm --filter @modern-basis/performance-tools benchmark",
+    "benchmark:ci": "pnpm --filter @modern-basis/performance-tools benchmark:ci",
     "perf": "turbo perf",
     "perf:packages": "turbo perf --filter='./packages/*'",
     "clean": "turbo clean && rm -rf node_modules",
@@ -60,6 +65,7 @@
   "devDependencies": {
     "@changesets/cli": "^2.27.1",
     "glob": "^11.0.0",
+    "tsx": "^4.7.0",
     "turbo": "^2.5.8"
   },
   "packageManager": "pnpm@9.7.1"
