@@ -104,6 +104,9 @@ playwright/.cache/
 *.tsbuildinfo
 .tsbuildinfo
 
+# Angular
+.angular/
+
 # Temporary files
 .tmp/
 tmp/
