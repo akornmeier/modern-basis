@@ -22,9 +22,7 @@
     "type-check": "tsc --noEmit",
     "clean": "rm -rf dist"
   },
-  "dependencies": {
-    "@modern-basis/components": "workspace:*"
-  },
+  "dependencies": {},
   "peerDependencies": {
     "@angular/core": ">=18.0.0",
     "@angular/common": ">=18.0.0"
