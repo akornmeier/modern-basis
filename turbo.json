@@ -120,6 +120,26 @@
       "dependsOn": ["build"],
       "outputs": ["performance-reports/**"],
       "cache": false
+    },
+    "validate": {
+      "dependsOn": ["build"],
+      "outputs": ["validation-reports/**"],
+      "inputs": [
+        "src/**/*.ts",
+        "packages/tokens/src/**/*.ts",
+        "packages/token-schemas/src/**/*.ts"
+      ],
+      "cache": true
+    },
+    "validate:tokens": {
+      "dependsOn": ["^build"],
+      "outputs": [],
+      "inputs": [
+        "packages/tokens/src/**/*.ts",
+        "packages/token-schemas/src/**/*.ts",
+        "packages/token-schemas/scripts/**/*.ts"
+      ],
+      "cache": true
     }
   }
 }
