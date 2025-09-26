@@ -1,8 +1,7 @@
 import { defineConfig } from 'vitest/config';
-import angular from '@analogjs/vitest-angular';
 
 export default defineConfig(({ mode }) => ({
-  plugins: [angular()],
+  plugins: [],
   test: {
     globals: true,
     setupFiles: ['src/test-setup.ts'],

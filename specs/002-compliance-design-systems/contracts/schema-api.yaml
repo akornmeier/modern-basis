@@ -1,0 +1,704 @@
+openapi: 3.0.3
+info:
+  title: Design Token Schema API
+  description: API for managing design token schemas and validation
+  version: 1.0.0
+  contact:
+    name: Modern Basis Design System Team
+
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Development server
+
+paths:
+  /schemas:
+    get:
+      summary: List all token schemas
+      description: Retrieve all available design token schemas
+      operationId: listSchemas
+      parameters:
+        - name: tokenType
+          in: query
+          description: Filter by token type
+          required: false
+          schema:
+            $ref: '#/components/schemas/TokenType'
+        - name: status
+          in: query
+          description: Filter by schema status
+          required: false
+          schema:
+            type: string
+            enum: [active, deprecated, draft]
+      responses:
+        '200':
+          description: List of schemas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TokenSchema'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      summary: Create new token schema
+      description: Create a new design token schema
+      operationId: createSchema
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSchemaRequest'
+      responses:
+        '201':
+          description: Schema created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenSchema'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          description: Schema with this ID already exists
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /schemas/{schemaId}:
+    get:
+      summary: Get schema by ID
+      description: Retrieve a specific token schema by ID
+      operationId: getSchema
+      parameters:
+        - name: schemaId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Schema details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenSchema'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    put:
+      summary: Update token schema
+      description: Update an existing token schema
+      operationId: updateSchema
+      parameters:
+        - name: schemaId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSchemaRequest'
+      responses:
+        '200':
+          description: Schema updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenSchema'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      summary: Delete token schema
+      description: Delete a token schema (only if not in use)
+      operationId: deleteSchema
+      parameters:
+        - name: schemaId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Schema deleted successfully
+        '400':
+          description: Schema cannot be deleted (in use)
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /validation/validate:
+    post:
+      summary: Validate design tokens
+      description: Validate design tokens against their schemas
+      operationId: validateTokens
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ValidationRequest'
+      responses:
+        '200':
+          description: Validation results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /validation/violations:
+    get:
+      summary: Get schema violations
+      description: Retrieve current schema violations
+      operationId: getViolations
+      parameters:
+        - name: severity
+          in: query
+          description: Filter by violation severity
+          required: false
+          schema:
+            $ref: '#/components/schemas/Severity'
+        - name: tokenType
+          in: query
+          description: Filter by token type
+          required: false
+          schema:
+            $ref: '#/components/schemas/TokenType'
+        - name: component
+          in: query
+          description: Filter by component name
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of violations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SchemaViolation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /reports:
+    get:
+      summary: List compliance reports
+      description: Retrieve compliance reports
+      operationId: listReports
+      parameters:
+        - name: status
+          in: query
+          description: Filter by report status
+          required: false
+          schema:
+            type: string
+            enum: [draft, final, archived]
+        - name: limit
+          in: query
+          description: Maximum number of reports to return
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: List of reports
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ComplianceReport'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      summary: Generate compliance report
+      description: Generate a new compliance report
+      operationId: generateReport
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenerateReportRequest'
+      responses:
+        '201':
+          description: Report generated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComplianceReport'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  schemas:
+    TokenType:
+      type: string
+      enum:
+        - color
+        - spacing
+        - typography
+        - border
+        - shadow
+        - animation
+        - radius
+        - opacity
+        - z-index
+
+    Severity:
+      type: string
+      enum:
+        - error
+        - warning
+        - info
+
+    TokenSchema:
+      type: object
+      required:
+        - id
+        - name
+        - version
+        - tokenType
+        - rules
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: string
+          description: Unique schema identifier
+        name:
+          type: string
+          description: Human-readable schema name
+        version:
+          type: string
+          pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
+          description: Semantic version
+        tokenType:
+          $ref: '#/components/schemas/TokenType'
+        rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidationRule'
+        metadata:
+          $ref: '#/components/schemas/SchemaMetadata'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ValidationRule:
+      type: object
+      required:
+        - id
+        - name
+        - type
+        - constraint
+        - severity
+        - message
+        - enabled
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum:
+            - format
+            - range
+            - wcag
+            - brand
+            - naming
+            - dependency
+        constraint:
+          $ref: '#/components/schemas/RuleConstraint'
+        severity:
+          $ref: '#/components/schemas/Severity'
+        message:
+          type: string
+        enabled:
+          type: boolean
+
+    RuleConstraint:
+      type: object
+      properties:
+        pattern:
+          type: string
+          description: Regex pattern for format validation
+        min:
+          type: number
+          description: Minimum value
+        max:
+          type: number
+          description: Maximum value
+        allowedValues:
+          type: array
+          items:
+            type: string
+          description: Enumerated valid values
+        contrastRatio:
+          type: number
+          description: WCAG contrast requirement
+        brandColors:
+          type: array
+          items:
+            type: string
+          description: Approved brand color list
+        namingPattern:
+          type: string
+          description: Token naming convention regex
+        requiredTokens:
+          type: array
+          items:
+            type: string
+          description: Dependencies that must exist
+
+    SchemaMetadata:
+      type: object
+      properties:
+        category:
+          type: string
+        owner:
+          type: string
+        documentation:
+          type: string
+          format: uri
+        migrationGuide:
+          type: string
+          format: uri
+        deprecationDate:
+          type: string
+          format: date-time
+        successorSchema:
+          type: string
+
+    DesignToken:
+      type: object
+      required:
+        - name
+        - value
+        - type
+        - schemaId
+      properties:
+        name:
+          type: string
+        value:
+          type: string
+          description: Token value (serialized)
+        type:
+          $ref: '#/components/schemas/TokenType'
+        description:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        aliases:
+          type: array
+          items:
+            type: string
+        deprecated:
+          type: boolean
+          default: false
+        schemaId:
+          type: string
+        metadata:
+          $ref: '#/components/schemas/TokenMetadata'
+
+    TokenMetadata:
+      type: object
+      properties:
+        category:
+          type: string
+        usage:
+          type: array
+          items:
+            type: string
+        platforms:
+          type: array
+          items:
+            type: string
+        accessibility:
+          type: object
+          properties:
+            contrastRatio:
+              type: number
+            minimumSize:
+              type: string
+            focusable:
+              type: boolean
+        brand:
+          type: object
+          properties:
+            approved:
+              type: boolean
+            approvalDate:
+              type: string
+              format: date-time
+            approver:
+              type: string
+
+    SchemaViolation:
+      type: object
+      required:
+        - id
+        - tokenName
+        - ruleId
+        - severity
+        - message
+        - location
+        - detectedAt
+      properties:
+        id:
+          type: string
+        tokenName:
+          type: string
+        ruleId:
+          type: string
+        severity:
+          $ref: '#/components/schemas/Severity'
+        message:
+          type: string
+        location:
+          $ref: '#/components/schemas/ViolationLocation'
+        suggestedFix:
+          type: string
+        detectedAt:
+          type: string
+          format: date-time
+        resolvedAt:
+          type: string
+          format: date-time
+
+    ViolationLocation:
+      type: object
+      required:
+        - filePath
+        - context
+      properties:
+        filePath:
+          type: string
+        lineNumber:
+          type: integer
+        component:
+          type: string
+        property:
+          type: string
+        context:
+          type: string
+
+    ComplianceReport:
+      type: object
+      required:
+        - id
+        - name
+        - scope
+        - generatedAt
+        - violationCount
+        - complianceScore
+        - status
+        - summary
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        scope:
+          type: string
+        generatedAt:
+          type: string
+          format: date-time
+        violationCount:
+          type: integer
+          minimum: 0
+        complianceScore:
+          type: number
+          minimum: 0
+          maximum: 100
+        status:
+          type: string
+          enum: [draft, final, archived]
+        summary:
+          type: object
+          properties:
+            totalTokens:
+              type: integer
+            compliantTokens:
+              type: integer
+            violationsByType:
+              type: object
+              additionalProperties:
+                type: integer
+            violationsBySeverity:
+              type: object
+              additionalProperties:
+                type: integer
+
+    CreateSchemaRequest:
+      type: object
+      required:
+        - id
+        - name
+        - version
+        - tokenType
+        - rules
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        version:
+          type: string
+        tokenType:
+          $ref: '#/components/schemas/TokenType'
+        rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidationRule'
+        metadata:
+          $ref: '#/components/schemas/SchemaMetadata'
+
+    UpdateSchemaRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        version:
+          type: string
+        rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidationRule'
+        metadata:
+          $ref: '#/components/schemas/SchemaMetadata'
+
+    ValidationRequest:
+      type: object
+      required:
+        - tokens
+      properties:
+        tokens:
+          type: array
+          items:
+            $ref: '#/components/schemas/DesignToken'
+        options:
+          type: object
+          properties:
+            strict:
+              type: boolean
+              default: false
+            includeWarnings:
+              type: boolean
+              default: true
+
+    ValidationResponse:
+      type: object
+      required:
+        - valid
+        - violations
+        - summary
+      properties:
+        valid:
+          type: boolean
+        violations:
+          type: array
+          items:
+            $ref: '#/components/schemas/SchemaViolation'
+        summary:
+          type: object
+          properties:
+            totalTokens:
+              type: integer
+            validTokens:
+              type: integer
+            errorCount:
+              type: integer
+            warningCount:
+              type: integer
+
+    GenerateReportRequest:
+      type: object
+      required:
+        - name
+        - scope
+      properties:
+        name:
+          type: string
+        scope:
+          type: string
+        includeResolved:
+          type: boolean
+          default: false
+        tokenTypes:
+          type: array
+          items:
+            $ref: '#/components/schemas/TokenType'
+
+  responses:
+    BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              details:
+                type: string
+
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              resource:
+                type: string
+
+    InternalServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              requestId:
+                type: string

@@ -36,10 +36,12 @@
     "@angular/compiler": "^20.3.2",
     "@angular/compiler-cli": "^20.3.2",
     "@angular/core": "^20.3.2",
+    "@angular/platform-browser-dynamic": "^20.3.2",
     "@types/node": "latest",
     "jsdom": "latest",
     "ng-packagr": "^20.3.0",
     "typescript": "~5.8.4",
-    "vitest": "latest"
+    "vitest": "latest",
+    "zone.js": "^0.15.0"
   }
 }

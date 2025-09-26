@@ -3,20 +3,36 @@
  * Following DaisyUI token structure and constitutional requirements
  */
 
-export type ButtonVariant = 
-  | 'primary' 
-  | 'secondary' 
-  | 'accent' 
-  | 'neutral' 
-  | 'ghost' 
+export type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'accent'
+  | 'neutral'
+  | 'info'
+  | 'success'
+  | 'warning'
+  | 'error'
+  | 'ghost'
   | 'link';
 
-export type ButtonSize = 
-  | 'xs' 
-  | 'sm' 
-  | 'md' 
-  | 'lg' 
+export type ButtonSize =
+  | 'xs'
+  | 'sm'
+  | 'md'
+  | 'lg'
   | 'xl';
+
+export type ButtonStyle =
+  | 'solid'
+  | 'outline'
+  | 'dash'
+  | 'soft';
+
+export type ButtonModifier =
+  | 'wide'
+  | 'block'
+  | 'square'
+  | 'circle';
 
 export type ButtonState = 
   | 'default' 
@@ -28,7 +44,10 @@ export type ButtonState =
 
 export interface ButtonProps {
   variant?: ButtonVariant;
+  buttonStyle?: ButtonStyle;
   size?: ButtonSize;
+  modifier?: ButtonModifier;
+  active?: boolean;
   disabled?: boolean;
   loading?: boolean;
   type?: 'button' | 'submit' | 'reset';

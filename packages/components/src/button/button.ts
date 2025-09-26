@@ -7,7 +7,7 @@ import { LitElement, html, css, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import type { ButtonVariant, ButtonSize } from './types.js';
+import type { ButtonVariant, ButtonSize, ButtonStyle, ButtonModifier } from './types.js';
 
 /**
  * A universal button component that works across frameworks
@@ -94,7 +94,8 @@ export class ModernButton extends LitElement {
       color: var(--btn-hover-color, var(--primary-content));
     }
 
-    .button:active:not(:disabled):not([aria-busy="true"]) {
+    .button:active:not(:disabled):not([aria-busy="true"]),
+    :host([active]) .button:not(:disabled):not([aria-busy="true"]) {
       background-color: var(--btn-active-bg, var(--primary-focus));
       border-color: var(--btn-active-border, var(--primary-focus));
       color: var(--btn-active-color, var(--primary-content));
@@ -178,6 +179,58 @@ export class ModernButton extends LitElement {
       --btn-focus-outline: var(--neutral);
     }
 
+    :host([variant="info"]) .button {
+      --btn-bg: var(--info);
+      --btn-color: var(--info-content);
+      --btn-border: var(--info);
+      --btn-hover-bg: var(--info-focus);
+      --btn-hover-border: var(--info-focus);
+      --btn-hover-color: var(--info-content);
+      --btn-active-bg: var(--info-focus);
+      --btn-active-border: var(--info-focus);
+      --btn-active-color: var(--info-content);
+      --btn-focus-outline: var(--info);
+    }
+
+    :host([variant="success"]) .button {
+      --btn-bg: var(--success);
+      --btn-color: var(--success-content);
+      --btn-border: var(--success);
+      --btn-hover-bg: var(--success-focus);
+      --btn-hover-border: var(--success-focus);
+      --btn-hover-color: var(--success-content);
+      --btn-active-bg: var(--success-focus);
+      --btn-active-border: var(--success-focus);
+      --btn-active-color: var(--success-content);
+      --btn-focus-outline: var(--success);
+    }
+
+    :host([variant="warning"]) .button {
+      --btn-bg: var(--warning);
+      --btn-color: var(--warning-content);
+      --btn-border: var(--warning);
+      --btn-hover-bg: var(--warning-focus);
+      --btn-hover-border: var(--warning-focus);
+      --btn-hover-color: var(--warning-content);
+      --btn-active-bg: var(--warning-focus);
+      --btn-active-border: var(--warning-focus);
+      --btn-active-color: var(--warning-content);
+      --btn-focus-outline: var(--warning);
+    }
+
+    :host([variant="error"]) .button {
+      --btn-bg: var(--error);
+      --btn-color: var(--error-content);
+      --btn-border: var(--error);
+      --btn-hover-bg: var(--error-focus);
+      --btn-hover-border: var(--error-focus);
+      --btn-hover-color: var(--error-content);
+      --btn-active-bg: var(--error-focus);
+      --btn-active-border: var(--error-focus);
+      --btn-active-color: var(--error-content);
+      --btn-focus-outline: var(--error);
+    }
+
     :host([variant="ghost"]) .button {
       --btn-bg: transparent;
       --btn-color: var(--base-content);
@@ -203,6 +256,86 @@ export class ModernButton extends LitElement {
       --btn-active-color: var(--primary-focus);
       --btn-focus-outline: var(--primary);
       text-decoration: underline;
+    }
+
+    /* Style variants */
+    :host([button-style="outline"]) .button {
+      --btn-bg: transparent;
+      --btn-color: var(--btn-border);
+      --btn-hover-bg: var(--btn-border);
+      --btn-hover-color: var(--btn-hover-content, var(--primary-content));
+      --btn-active-bg: var(--btn-border);
+      --btn-active-color: var(--btn-active-content, var(--primary-content));
+    }
+
+    :host([button-style="dash"]) .button {
+      --btn-bg: transparent;
+      --btn-color: var(--btn-border);
+      border-style: dashed !important;
+      --btn-hover-bg: var(--btn-border);
+      --btn-hover-color: var(--btn-hover-content, var(--primary-content));
+      --btn-active-bg: var(--btn-border);
+      --btn-active-color: var(--btn-active-content, var(--primary-content));
+    }
+
+    :host([button-style="soft"]) .button {
+      --btn-bg: color-mix(in oklch, var(--btn-border) 20%, transparent);
+      --btn-color: var(--btn-border);
+      --btn-border: transparent;
+      --btn-hover-bg: color-mix(in oklch, var(--btn-border) 30%, transparent);
+      --btn-hover-color: var(--btn-border);
+      --btn-hover-border: transparent;
+      --btn-active-bg: color-mix(in oklch, var(--btn-border) 40%, transparent);
+      --btn-active-color: var(--btn-border);
+      --btn-active-border: transparent;
+    }
+
+    /* Size modifiers */
+    :host([modifier="wide"]) .button {
+      padding-inline: calc(var(--btn-md-padding-x, 1rem) * 2);
+    }
+
+    :host([modifier="block"]) {
+      display: block;
+      width: 100%;
+    }
+
+    :host([modifier="block"]) .button {
+      width: 100%;
+    }
+
+    :host([modifier="square"]) .button {
+      padding-inline: 0;
+      aspect-ratio: 1;
+      width: var(--btn-md-height, 2.5rem);
+    }
+
+    :host([modifier="circle"]) .button {
+      padding-inline: 0;
+      aspect-ratio: 1;
+      width: var(--btn-md-height, 2.5rem);
+      border-radius: 50%;
+    }
+
+    /* Adjust square/circle sizes based on button size */
+    :host([size="xs"][modifier="square"]) .button,
+    :host([size="xs"][modifier="circle"]) .button {
+      width: var(--btn-xs-height, 1.5rem);
+    }
+
+    :host([size="sm"][modifier="square"]) .button,
+    :host([size="sm"][modifier="circle"]) .button {
+      width: var(--btn-sm-height, 2rem);
+    }
+
+    :host([size="lg"][modifier="square"]) .button,
+    :host([size="lg"][modifier="circle"]) .button {
+      width: var(--btn-lg-height, 3rem);
+    }
+
+    :host([size="xl"][modifier="square"]) .button,
+    :host([size="xl"][modifier="circle"]) .button {
+      width: var(--btn-xl-height, 3.5rem);
     }
 
     /* Loading spinner */
@@ -256,10 +389,28 @@ export class ModernButton extends LitElement {
   variant: ButtonVariant = 'primary';
 
   /**
+   * Button style (solid, outline, dash, soft)
+   */
+  @property({ type: String, reflect: true, attribute: 'button-style' })
+  buttonStyle: ButtonStyle = 'solid';
+
+  /**
    * Button size
    */
   @property({ type: String, reflect: true })
   size: ButtonSize = 'md';
+
+  /**
+   * Button modifier (wide, block, square, circle)
+   */
+  @property({ type: String, reflect: true })
+  modifier?: ButtonModifier;
+
+  /**
+   * Whether the button is active (pressed state)
+   */
+  @property({ type: Boolean, reflect: true })
+  active: boolean = false;
 
   /**
    * Whether the button is disabled
@@ -337,6 +488,10 @@ export class ModernButton extends LitElement {
       return;
     }
 
+    // Stop the original event to prevent double firing
+    event.preventDefault();
+    event.stopPropagation();
+
     // Dispatch custom click event with additional data
     const customEvent = new CustomEvent('click', {
       bubbles: true,
@@ -373,6 +528,7 @@ export class ModernButton extends LitElement {
       button: true,
       'is-loading': this.loading,
       'is-pressed': this._isPressed,
+      'is-active': this.active,
     };
 
     return html`
@@ -384,6 +540,7 @@ export class ModernButton extends LitElement {
         aria-label=${ifDefined(this.ariaLabelText)}
         aria-busy=${this.loading ? 'true' : 'false'}
         aria-disabled=${this.disabled ? 'true' : 'false'}
+        aria-pressed=${this.active ? 'true' : 'false'}
         @click=${this._handleClick}
         @focus=${this._handleFocus}
         @blur=${this._handleBlur}
