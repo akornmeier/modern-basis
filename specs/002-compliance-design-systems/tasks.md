@@ -38,24 +38,25 @@
 - Build tooling in repository root and Turbo workspace configuration
 - Tests co-located with implementation files using Vitest
 
-## Phase 3.1: Setup
+## Phase 3.1: Setup ✅ COMPLETE
 
-- [ ] T001 Create packages/token-schemas package structure with package.json, tsconfig.json, and Vitest config
-- [ ] T002 [P] Install Zod, ColorJS, and TypeScript dependencies in packages/token-schemas/package.json
-- [ ] T003 [P] Configure ESLint and Prettier for packages/token-schemas following modern-basis conventions
-- [ ] T004 [P] Set up Turbo build pipeline integration for token validation in turbo.json
-- [ ] T005 Update packages/tokens/package.json to depend on @modern-basis/token-schemas
+- [x] T001 Create packages/token-schemas package structure with package.json, tsconfig.json, and Vitest config
+- [x] T002 [P] Install Zod, ColorJS, and TypeScript dependencies in packages/token-schemas/package.json
+- [x] T003 [P] Configure ESLint and Prettier for packages/token-schemas following modern-basis conventions
+- [x] T004 [P] Set up Turbo build pipeline integration for token validation in turbo.json
+- [x] T005 Update packages/tokens/package.json to depend on @modern-basis/token-schemas
 
-## Phase 3.2: Tests First (TDD) ⚠️ MUST COMPLETE BEFORE 3.3
+## Phase 3.2: Tests First (TDD) ✅ COMPLETE
 **CRITICAL: These tests MUST be written and MUST FAIL before ANY implementation**
+**CRITICAL: Use MSW (Mock Service worker) to mock responses from endpoints**
 
 ### Contract Tests
-- [ ] T006 [P] Contract test GET /schemas endpoint in packages/token-schemas/tests/contract/listSchemas.test.ts
-- [ ] T007 [P] Contract test POST /schemas endpoint in packages/token-schemas/tests/contract/createSchema.test.ts
-- [ ] T008 [P] Contract test GET /schemas/{id} endpoint in packages/token-schemas/tests/contract/getSchema.test.ts
-- [ ] T009 [P] Contract test POST /validation/validate endpoint in packages/token-schemas/tests/contract/validateTokens.test.ts
-- [ ] T010 [P] Contract test GET /validation/violations endpoint in packages/token-schemas/tests/contract/getViolations.test.ts
-- [ ] T011 [P] Contract test POST /reports endpoint in packages/token-schemas/tests/contract/generateReport.test.ts
+- [x] T006 [P] Contract test GET /schemas endpoint in packages/token-schemas/tests/contract/listSchemas.test.ts
+- [x] T007 [P] Contract test POST /schemas endpoint in packages/token-schemas/tests/contract/createSchema.test.ts
+- [x] T008 [P] Contract test GET /schemas/{id} endpoint in packages/token-schemas/tests/contract/getSchema.test.ts
+- [x] T009 [P] Contract test POST /validation/validate endpoint in packages/token-schemas/tests/contract/validateTokens.test.ts
+- [x] T010 [P] Contract test GET /validation/violations endpoint in packages/token-schemas/tests/contract/getViolations.test.ts
+- [x] T011 [P] Contract test POST /reports endpoint in packages/token-schemas/tests/contract/generateReport.test.ts
 
 ### Schema Validation Tests
 - [ ] T012 [P] Zod color token schema test in packages/token-schemas/tests/schemas/colorSchema.test.ts

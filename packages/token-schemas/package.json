@@ -20,17 +20,14 @@
       "types": "./dist/validation/index.d.ts"
     }
   },
-  "files": [
-    "dist",
-    "eslint"
-  ],
+  "files": ["dist", "eslint"],
   "scripts": {
     "build": "pnpm run clean && pnpm run build:ts",
     "build:ts": "tsdown",
     "dev": "tsdown --watch",
-    "test": "vitest",
-    "test:watch": "vitest --watch",
-    "test:coverage": "vitest --coverage",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "type-check": "tsc --noEmit",
     "lint": "eslint src tests --ext .ts,.tsx",
     "lint:fix": "eslint src tests --ext .ts,.tsx --fix",
@@ -38,20 +35,23 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "zod": "^3.22.4",
-    "colorjs.io": "^0.4.5"
+    "colorjs.io": "^0.4.5",
+    "zod": "^3.22.4"
   },
   "devDependencies": {
     "@types/node": "latest",
-    "tsdown": "latest",
-    "typescript": "~5.8.4",
-    "vitest": "latest",
-    "tsx": "^4.7.0",
-    "@vitest/coverage-v8": "latest",
-    "eslint": "^8.57.0",
+    "@types/supertest": "^6.0.2",
     "@typescript-eslint/eslint-plugin": "^6.21.0",
     "@typescript-eslint/parser": "^6.21.0",
-    "prettier": "^3.2.5"
+    "@vitest/coverage-v8": "latest",
+    "eslint": "^8.57.0",
+    "msw": "^2.11.3",
+    "prettier": "^3.2.5",
+    "supertest": "^7.0.0",
+    "tsdown": "latest",
+    "tsx": "^4.7.0",
+    "typescript": "~5.8.4",
+    "vitest": "latest"
   },
   "keywords": [
     "design-tokens",
