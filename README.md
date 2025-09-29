@@ -1,6 +1,6 @@
 # Modern Basis Design System
 
-> **Cross-framework design system with DaisyUI compatibility**
+> **Cross-framework design system built on DaisyUI foundation**
 > **WCAG 2.1 AA Compliant ✅ | Bundle Optimized <25KB ✅ | TypeScript Native ✅**
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/your-org/modern-basis)
@@ -10,11 +10,11 @@
 
 ## Overview
 
-Modern Basis is a **cross-framework design system** that provides DaisyUI-compatible design tokens and web components. Built for modern web applications with **accessibility-first** principles and **performance optimization**.
+Modern Basis is a **cross-framework design system** built on the DaisyUI foundation, providing custom themes and web components. Built for modern web applications with **accessibility-first** principles and **performance optimization**.
 
 ### ✨ Key Features
 
-- 🎨 **DaisyUI Compatible** - Drop-in replacement with enhanced features
+- 🎨 **DaisyUI Powered** - Built on DaisyUI with custom Modern Basis themes
 - ♿ **WCAG 2.1 AA Compliant** - Full accessibility compliance (100% score)
 - 🚀 **Performance Optimized** - <25KB bundle size, <50ms render time
 - 🔧 **Cross-Framework** - Works with Angular, Vue, React, vanilla JS
@@ -55,9 +55,18 @@ npm install @modern-basis/components # For vanilla JS/React
 
 ### 2. Import Styles
 
+```bash
+# Install DaisyUI (required)
+npm install daisyui
+```
+
 ```css
-/* Import all design tokens */
-@import '@modern-basis/tokens/dist/all.css';
+/* Import TailwindCSS and DaisyUI */
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* Import Modern Basis themes */
+@import '@modern-basis/tokens/dist/daisyui-themes.css';
 ```
 
 ### 3. Use Components
@@ -150,19 +159,29 @@ function App() {
 
 ## Design Tokens
 
-### 🎨 Color System
+### 🎨 Modern Basis Theme System
 
 ```css
-:root {
-  /* Semantic Colors - WCAG AA Compliant */
-  --primary: hsl(214, 100%, 42%);      /* 5.94:1 contrast ratio */
-  --success: hsl(160, 84%, 25%);       /* 5.71:1 contrast ratio */
-  --warning: hsl(43, 96%, 56%);        /* 12.41:1 contrast ratio */
-  --error: hsl(0, 72%, 51%);           /* 4.80:1 contrast ratio */
+/* Modern Basis provides three custom DaisyUI themes */
 
-  /* Content Colors */
-  --primary-content: hsl(0, 0%, 100%); /* White text on primary */
-  --success-content: hsl(0, 0%, 100%); /* White text on success */
+/* Light Theme (modern-light) - Default */
+[data-theme="modern-light"] {
+  --primary: hsl(214, 100%, 42%);      /* Modern Basis Blue */
+  --secondary: hsl(267, 57%, 50%);     /* Modern Basis Purple */
+  --accent: hsl(160, 84%, 25%);        /* Modern Basis Green */
+  --base-100: hsl(0, 0%, 100%);        /* Clean white background */
+}
+
+/* Dark Theme (modern-dark) */
+[data-theme="modern-dark"] {
+  --primary: hsl(214, 100%, 60%);      /* Lighter blue for dark */
+  --base-100: hsl(220, 13%, 9%);       /* Deep dark background */
+}
+
+/* High Contrast Theme (modern-high-contrast) - WCAG AAA */
+[data-theme="modern-high-contrast"] {
+  --primary: hsl(0, 0%, 0%);           /* Pure black for maximum contrast */
+  --base-100: hsl(0, 0%, 100%);        /* Pure white background */
 }
 ```
 
@@ -179,52 +198,56 @@ function App() {
 }
 ```
 
-### 🌙 Theme System
+### 🌙 Theme Usage
 
-```css
-/* Light theme (default) */
-:root {
-  --background: hsl(0, 0%, 100%);
-  --text: hsl(220, 13%, 18%);
+```html
+<!-- Apply themes using data-theme attribute -->
+<html data-theme="modern-light">   <!-- Light theme -->
+<html data-theme="modern-dark">    <!-- Dark theme -->
+<html data-theme="modern-high-contrast"> <!-- High contrast theme -->
+
+<!-- Use DaisyUI classes with Modern Basis colors -->
+<button class="btn btn-primary">Primary Button</button>
+<div class="card bg-base-200">Card with Modern Basis colors</div>
+<div class="alert alert-success">Success alert</div>
+```
+
+```javascript
+// Theme switching with JavaScript
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
 }
 
-/* Dark theme */
-:root[data-theme="dark"] {
-  --background: hsl(220, 13%, 9%);
-  --text: hsl(220, 13%, 91%);
-}
-
-/* Auto theme (respects system preference) */
+// Respect system preferences
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --background: hsl(220, 13%, 9%);
-    --text: hsl(220, 13%, 91%);
+  :root:not([data-theme]) {
+    /* Automatically applies modern-dark theme values */
   }
 }
 ```
 
 ## Component Library
 
-### 🔘 Button Component
+### 🔘 Button Components
 
 ```html
-<!-- Variants -->
-<mb-button variant="primary">Primary</mb-button>
-<mb-button variant="secondary">Secondary</mb-button>
-<mb-button variant="success">Success</mb-button>
-<mb-button variant="warning">Warning</mb-button>
-<mb-button variant="error">Error</mb-button>
+<!-- Modern Basis Web Components -->
+<mb-button variant="primary">Modern Basis Button</mb-button>
+<mb-button variant="secondary" size="lg">Large Secondary</mb-button>
 
-<!-- Sizes (all WCAG compliant) -->
-<mb-button size="xs">Extra Small (44px)</mb-button>
-<mb-button size="sm">Small (44px)</mb-button>
-<mb-button size="md">Medium (44px)</mb-button>
-<mb-button size="lg">Large (48px)</mb-button>
-<mb-button size="xl">Extra Large (56px)</mb-button>
+<!-- DaisyUI Classes with Modern Basis Themes -->
+<button class="btn btn-primary">DaisyUI Primary</button>
+<button class="btn btn-secondary btn-lg">DaisyUI Large</button>
+<button class="btn btn-outline btn-accent">Accent Outline</button>
 
-<!-- States -->
-<mb-button disabled>Disabled</mb-button>
-<mb-button loading>Loading...</mb-button>
+<!-- Both approaches work seamlessly together -->
+<div class="flex gap-2">
+  <mb-button variant="primary">Web Component</mb-button>
+  <button class="btn btn-secondary">DaisyUI Class</button>
+</div>
+
+<!-- All buttons use Modern Basis theme colors -->
+<!-- Sizes are WCAG compliant (≥44px minimum) -->
 ```
 
 ### 🎯 TypeScript Support
@@ -246,6 +269,54 @@ const buttonConfig: ButtonProps = {
   disabled: false,
   loading: false
 };
+```
+
+### 🛡️ Design System Validation
+
+Modern Basis includes runtime validation to help developers learn and follow design system best practices:
+
+```typescript
+// Import validation schemas
+import {
+  validateButtonProps,
+  generateButtonClasses
+} from '@modern-basis/components/schemas';
+
+// Validate component props
+const result = validateButtonProps({
+  variant: 'primary',
+  size: 'lg',
+  buttonStyle: 'outline'
+});
+
+if (result.success) {
+  // Generate CSS classes
+  const classes = generateButtonClasses(result.data);
+  // ['btn', 'btn-primary', 'btn-outline', 'btn-lg']
+}
+```
+
+#### 📋 Runtime Attribute Warnings
+
+The system automatically warns about HTML attributes that could conflict with design system styling:
+
+```typescript
+// ⚠️ These will trigger helpful warnings:
+<mb-button
+  variant="primary"
+  color="red"        // Warning: Use variant prop instead
+  style="padding: 20px"  // Warning: Use component props instead
+  width="300px"      // Warning: Use size prop or Tailwind classes
+>
+  Click me
+</mb-button>
+
+// Console output:
+// ⚠️ Design System Warning in <ModernButton>:
+//   Attribute "color=red"
+//   HTML color attribute can override design system colors
+//   💡 Use component variant prop instead
+//   🎨 Alternative: variant="primary|secondary|accent|neutral|info|success|warning|error"
 ```
 
 ## Accessibility Features
@@ -275,11 +346,12 @@ npm run test:wcag
 
 ### 📊 Bundle Analysis
 
-| Package | Size (Optimized) | Gzipped |
-|---------|------------------|---------|
-| `@modern-basis/tokens` | ~15KB | ~4KB |
-| `@modern-basis/components` | ~16KB | ~5KB |
-| **Total Core** | **~31KB** | **~9KB** |
+| Package | Size (Optimized) | Gzipped | Notes |
+|---------|------------------|---------|-------|
+| `@modern-basis/tokens` | ~4KB | ~1KB | DaisyUI themes only |
+| `@modern-basis/components` | ~16KB | ~5KB | Web components |
+| `daisyui` (external) | ~50KB | ~12KB | Full DaisyUI CSS |
+| **Total Modern Basis** | **~20KB** | **~6KB** | **DaisyUI separate** |
 
 ### ⚡ Runtime Performance
 

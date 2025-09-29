@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/web-components';
+import type { Meta, StoryObj } from '@storybook/web-components-vite';
 // import { html } from 'lit'; // Not needed for string-based stories
 
 // Import design tokens

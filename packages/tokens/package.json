@@ -25,11 +25,7 @@
     "test": "vitest",
     "test:integration": "vitest tests/integration",
     "type-check": "tsc --noEmit",
-    "validate": "pnpm --filter @modern-basis/token-schemas validate",
     "clean": "rm -rf dist"
-  },
-  "dependencies": {
-    "@modern-basis/token-schemas": "workspace:*"
   },
   "devDependencies": {
     "tsdown": "latest",

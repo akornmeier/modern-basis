@@ -16,8 +16,12 @@ export * from './typography';
 export * from './spacing';
 export * from './animation';
 
-// Export CSS custom properties
+// Export CSS custom properties (legacy approach)
 export * from './css-properties';
+
+// Export DaisyUI integration (recommended approach)
+export * from './daisyui-themes';
+export * from './daisyui-css';
 
 // Export utility functions
 export * from './utils';

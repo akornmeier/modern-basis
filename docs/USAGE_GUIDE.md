@@ -1,6 +1,6 @@
 # Modern Basis Design System - Usage Guide
 
-> **Quick Start**: Get up and running with Modern Basis in minutes
+> **DaisyUI Powered**: Built on DaisyUI foundation with custom themes
 > **Framework Support**: Angular, Vue, React, Vanilla JS
 > **Accessibility**: WCAG 2.1 AA Compliant ✅
 
@@ -9,35 +9,65 @@
 ### 1. Installation
 
 ```bash
-# Install design tokens (required)
-npm install @modern-basis/tokens
+# Install DaisyUI (required)
+npm install daisyui
 
-# Install components (optional)
-npm install @modern-basis/components
+# Install Modern Basis tokens and components
+npm install @modern-basis/tokens @modern-basis/components
 ```
 
 ### 2. Basic Setup
 
-#### Option A: CSS Import (Recommended)
+#### Option A: TailwindCSS Configuration
 
 ```css
-/* Import all design tokens */
-@import '@modern-basis/tokens/dist/all.css';
+/* styles.css */
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* Import Modern Basis themes */
+@import '@modern-basis/tokens/dist/daisyui-themes.css';
 ```
 
-#### Option B: JavaScript Import
-
-```typescript
-import '@modern-basis/tokens/css-exports';
-import '@modern-basis/components';
-```
-
-### 3. First Component
+#### Option B: CDN Setup (Quick start)
 
 ```html
-<mb-button variant="primary" size="md">
-  Hello Modern Basis!
-</mb-button>
+<!-- TailwindCSS and DaisyUI -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" />
+
+<!-- Modern Basis Themes -->
+<link href="path/to/@modern-basis/tokens/dist/daisyui-themes.css" rel="stylesheet" />
+```
+
+### 3. Apply Theme
+
+```html
+<!-- Set theme on html element -->
+<html data-theme="modern-light">
+  <body>
+    <!-- Use DaisyUI classes with Modern Basis colors -->
+    <button class="btn btn-primary">DaisyUI Button</button>
+
+    <!-- Or use Modern Basis web components -->
+    <mb-button variant="primary">Web Component</mb-button>
+  </body>
+</html>
+```
+
+### 4. Theme Switching
+
+```javascript
+// JavaScript theme switching
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+}
+
+// Available themes
+setTheme('modern-light');        // Light theme
+setTheme('modern-dark');         // Dark theme
+setTheme('modern-high-contrast'); // High contrast theme
 ```
 
 ## Framework Integration
@@ -49,6 +79,10 @@ import '@modern-basis/components';
 #### 1. Install Dependencies
 
 ```bash
+# Install DaisyUI (required)
+npm install daisyui
+
+# Install Modern Basis packages
 npm install @modern-basis/tokens @modern-basis/angular
 ```
 
@@ -83,7 +117,11 @@ export class AppComponent {}
 
 ```css
 /* styles.css or angular.json styles array */
-@import '@modern-basis/tokens/dist/all.css';
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* Import Modern Basis themes */
+@import '@modern-basis/tokens/dist/daisyui-themes.css';
 ```
 
 #### 5. Use in Components
@@ -99,22 +137,27 @@ import type { ButtonVariant } from '@modern-basis/angular';
   standalone: true,
   imports: [ButtonComponent],
   template: `
-    <div class="card">
-      <h1>Welcome to Modern Basis</h1>
-      <mb-button
-        [variant]="primaryVariant"
-        [size]="'lg'"
-        (buttonClick)="handleClick()">
-        Get Started
-      </mb-button>
+    <div class="card bg-base-200 shadow-lg">
+      <div class="card-body">
+        <h1 class="card-title text-primary">Welcome to Modern Basis</h1>
+        <p class="mb-4">Built with DaisyUI foundation and Modern Basis themes</p>
+        <div class="card-actions justify-end">
+          <mb-button
+            [variant]="primaryVariant"
+            [size]="'lg'"
+            (buttonClick)="handleClick()">
+            Get Started
+          </mb-button>
+          <button class="btn btn-secondary">DaisyUI Button</button>
+        </div>
+      </div>
     </div>
   `,
   styles: [`
-    .card {
-      background: var(--base-100);
-      border: 1px solid var(--base-300);
-      border-radius: var(--radius-box);
-      padding: var(--spacing-lg);
+    /* DaisyUI classes handle styling automatically */
+    /* Custom styles can override DaisyUI defaults */
+    .custom-enhancement {
+      transition: all var(--transition-normal);
     }
   `]
 })
@@ -132,6 +175,10 @@ export class MyComponent {
 #### 1. Install Dependencies
 
 ```bash
+# Install DaisyUI (required)
+npm install daisyui
+
+# Install Modern Basis packages
 npm install @modern-basis/tokens @modern-basis/components
 ```
 
@@ -152,7 +199,11 @@ app.mount('#app');
 
 ```css
 /* main.css or index.css */
-@import '@modern-basis/tokens/dist/all.css';
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* Import Modern Basis themes */
+@import '@modern-basis/tokens/dist/daisyui-themes.css';
 ```
 
 #### 4. Use in Components
@@ -160,14 +211,20 @@ app.mount('#app');
 ```vue
 <!-- MyComponent.vue -->
 <template>
-  <div class="card">
-    <h1>Welcome to Modern Basis</h1>
-    <mb-button
-      :variant="buttonVariant"
-      size="lg"
-      @click="handleClick">
-      Get Started
-    </mb-button>
+  <div class="card bg-base-200 shadow-lg">
+    <div class="card-body">
+      <h1 class="card-title text-primary">Welcome to Modern Basis</h1>
+      <p class="mb-4">Built with DaisyUI foundation and Modern Basis themes</p>
+      <div class="card-actions justify-end">
+        <mb-button
+          :variant="buttonVariant"
+          size="lg"
+          @click="handleClick">
+          Get Started
+        </mb-button>
+        <button class="btn btn-secondary">DaisyUI Button</button>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -183,11 +240,10 @@ function handleClick() {
 </script>
 
 <style scoped>
-.card {
-  background: var(--base-100);
-  border: 1px solid var(--base-300);
-  border-radius: var(--radius-box);
-  padding: var(--spacing-lg);
+/* DaisyUI classes handle styling automatically */
+/* Custom styles can override DaisyUI defaults */
+.custom-enhancement {
+  transition: all var(--transition-normal);
 }
 </style>
 ```
@@ -197,6 +253,10 @@ function handleClick() {
 #### 1. Install Dependencies
 
 ```bash
+# Install DaisyUI (required)
+npm install daisyui
+
+# Install Modern Basis packages
 npm install @modern-basis/tokens @modern-basis/components
 ```
 
@@ -205,7 +265,7 @@ npm install @modern-basis/tokens @modern-basis/components
 ```tsx
 // App.tsx
 import { useEffect } from 'react';
-import '@modern-basis/tokens/dist/all.css';
+import '@modern-basis/tokens/dist/daisyui-themes.css';
 import '@modern-basis/components';
 import type { ButtonVariant } from '@modern-basis/components';
 
@@ -215,25 +275,27 @@ function App() {
   };
 
   return (
-    <div className="card">
-      <h1>Welcome to Modern Basis</h1>
-      <mb-button
-        variant="primary"
-        size="lg"
-        onClick={handleClick}>
-        Get Started
-      </mb-button>
+    <div className="card bg-base-200 shadow-lg">
+      <div className="card-body">
+        <h1 className="card-title text-primary">Welcome to Modern Basis</h1>
+        <p className="mb-4">Built with DaisyUI foundation and Modern Basis themes</p>
+        <div className="card-actions justify-end">
+          <mb-button
+            variant="primary"
+            size="lg"
+            onClick={handleClick}>
+            Get Started
+          </mb-button>
+          <button className="btn btn-secondary">DaisyUI Button</button>
+        </div>
+      </div>
     </div>
   );
 }
 
-// styles.css
-.card {
-  background: var(--base-100);
-  border: 1px solid var(--base-300);
-  border-radius: var(--radius-box);
-  padding: var(--spacing-lg);
-}
+// Import DaisyUI and TailwindCSS in your build tool or HTML
+// DaisyUI classes handle styling automatically
+// Custom CSS can override DaisyUI defaults when needed
 ```
 
 ### Vanilla JavaScript
@@ -246,25 +308,32 @@ function App() {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Modern Basis Example</title>
 
-  <!-- Import design tokens -->
-  <link rel="stylesheet" href="node_modules/@modern-basis/tokens/dist/all.css">
+  <!-- Import TailwindCSS and DaisyUI -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" />
+
+  <!-- Import Modern Basis themes -->
+  <link rel="stylesheet" href="node_modules/@modern-basis/tokens/dist/daisyui-themes.css">
 
   <style>
-    .card {
-      background: var(--base-100);
-      border: 1px solid var(--base-300);
-      border-radius: var(--radius-box);
-      padding: var(--spacing-lg);
+    /* DaisyUI classes handle most styling automatically */
+    body {
       margin: var(--spacing-md);
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Welcome to Modern Basis</h1>
-    <mb-button variant="primary" size="lg" id="main-button">
-      Get Started
-    </mb-button>
+  <div class="card bg-base-200 shadow-lg">
+    <div class="card-body">
+      <h1 class="card-title text-primary">Welcome to Modern Basis</h1>
+      <p class="mb-4">Built with DaisyUI foundation and Modern Basis themes</p>
+      <div class="card-actions justify-end">
+        <mb-button variant="primary" size="lg" id="main-button">
+          Get Started
+        </mb-button>
+        <button class="btn btn-secondary">DaisyUI Button</button>
+      </div>
+    </div>
   </div>
 
   <!-- Import components -->

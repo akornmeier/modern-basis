@@ -1,12 +1,7 @@
 {
   "permissions": {
     "allow": [
-      "Bash(find:*)",
-      "Bash(mkdir:*)",
-      "Bash(pnpm install:*)",
-      "Bash(pnpm *)",
-      "Bash(pnpm --filter @modern-basis/* *)",
-      "Bash(pnpx tsx:*)"
+      "Bash(pnpm --filter @modern-basis/components test src/schemas)"
     ],
     "deny": [],
     "ask": []

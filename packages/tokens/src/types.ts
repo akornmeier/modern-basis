@@ -120,11 +120,23 @@ export interface ButtonTokens {
   'btn-disabled-opacity': string;
 }
 
-// Theme configuration type
+// Import theme type from colors for strict typing
+export type SupportedTheme = 'light' | 'dark' | 'high-contrast';
+
+// Theme configuration type with strict validation
 export interface ThemeConfig {
-  name: string;
+  name: SupportedTheme;
   tokens: DesignTokens;
   buttonTokens?: ButtonTokens;
+  wcagLevel: 'AA' | 'AAA';
+  description: string;
+}
+
+// Complete theme registry interface
+export interface ThemeRegistry {
+  readonly light: ThemeConfig;
+  readonly dark: ThemeConfig;
+  readonly 'high-contrast': ThemeConfig;
 }
 
 // CSS custom property mapping type

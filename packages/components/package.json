@@ -11,6 +11,10 @@
     ".": {
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts"
+    },
+    "./schemas": {
+      "import": "./dist/schemas/index.js",
+      "types": "./dist/schemas/index.d.ts"
     }
   },
   "files": [
@@ -26,7 +30,8 @@
   },
   "dependencies": {
     "lit": "^3.0.0",
-    "@modern-basis/tokens": "workspace:*"
+    "@modern-basis/tokens": "workspace:*",
+    "zod": "^3.23.0"
   },
   "devDependencies": {
     "@rollup/plugin-node-resolve": "latest",

@@ -1,15 +1,24 @@
 /**
  * CSS Custom Properties Export
- * Converts design tokens to CSS custom properties for runtime use
+ * Converts design tokens to CSS custom properties for runtime use with strict theme enforcement
  */
 
-import { colorTokens, lightColorTokens, darkColorTokens } from './colors';
+import {
+  colorTokens,
+  lightColorTokens,
+  darkColorTokens,
+  highContrastColorTokens,
+  SUPPORTED_THEMES,
+  THEME_REGISTRY,
+  getColorTokens,
+  type SupportedTheme
+} from './colors';
 import { sizeTokens } from './sizes';
 import { radiusTokens } from './radius';
 import { typographyTokens } from './typography';
 import { spacingTokens } from './spacing';
 import { animationTokens } from './animation';
-import type { DesignTokens, CSSCustomProperties } from './types';
+import type { DesignTokens, CSSCustomProperties, ThemeConfig } from './types';
 
 // Convert token objects to CSS custom properties
 export function tokensToCSS<T extends Record<string, string>>(tokens: T, prefix: string = ''): string {
@@ -18,10 +27,10 @@ export function tokensToCSS<T extends Record<string, string>>(tokens: T, prefix:
     .join('\n');
 }
 
-// Generate complete CSS custom properties
-export function generateCSSCustomProperties(theme: 'light' | 'dark' = 'light'): string {
-  const colors = theme === 'dark' ? darkColorTokens : lightColorTokens;
-  
+// Generate complete CSS custom properties with strict theme validation
+export function generateCSSCustomProperties(theme: SupportedTheme = 'light'): string {
+  const colors = getColorTokens(theme); // This validates the theme at runtime
+
   return `
 :root {
 ${tokensToCSS(colors, '')}
@@ -33,7 +42,31 @@ ${tokensToCSS(animationTokens, '')}
 }`.trim();
 }
 
-// Generate theme-specific CSS custom properties
+// Generate CSS for all supported themes with strict validation
+export function generateAllThemesCSS(): string {
+  const themes = SUPPORTED_THEMES.map(theme => {
+    const colors = getColorTokens(theme);
+    const selector = theme === 'light' ? ':root' : `:root[data-theme="${theme}"]`;
+    const comment = theme === 'light' ? '/* Light theme (default) */' :
+                   theme === 'dark' ? '/* Dark theme */' :
+                   '/* High contrast theme - WCAG AAA compliant */';
+
+    return `
+${comment}
+${selector} {
+${tokensToCSS(colors, '')}
+${tokensToCSS(sizeTokens, '')}
+${tokensToCSS(radiusTokens, '')}
+${tokensToCSS(typographyTokens, '')}
+${tokensToCSS(spacingTokens, '')}
+${tokensToCSS(animationTokens, '')}
+}`;
+  }).join('\n');
+
+  return themes.trim();
+}
+
+// Generate theme-specific CSS custom properties (backwards compatibility)
 export function generateThemeCSS(): string {
   return `
 /* Light theme (default) */
@@ -50,6 +83,12 @@ ${tokensToCSS(animationTokens, '')}
 :root[data-theme="dark"],
 [data-theme="dark"] {
 ${tokensToCSS(darkColorTokens, '')}
+}
+
+/* High contrast theme - WCAG AAA compliant */
+:root[data-theme="high-contrast"],
+[data-theme="high-contrast"] {
+${tokensToCSS(highContrastColorTokens, '')}
 }
 
 /* System preference dark theme */
@@ -141,10 +180,80 @@ export function getCSSCustomPropertyWithFallback(tokenName: string, fallback: st
   return `var(--${tokenName}, ${fallback})`;
 }
 
+// Theme validation utilities
+export function validateThemeIntegrity(theme: SupportedTheme): { isValid: boolean; errors: string[] } {
+  const errors: string[] = [];
+
+  try {
+    const tokens = getColorTokens(theme);
+
+    // Validate all required color properties exist
+    const requiredProperties = [
+      'primary', 'primary-focus', 'primary-content',
+      'secondary', 'secondary-focus', 'secondary-content',
+      'accent', 'accent-focus', 'accent-content',
+      'neutral', 'neutral-focus', 'neutral-content',
+      'base-100', 'base-200', 'base-300', 'base-content',
+      'success', 'success-content',
+      'warning', 'warning-content',
+      'error', 'error-content',
+      'info', 'info-content'
+    ];
+
+    for (const prop of requiredProperties) {
+      if (!tokens[prop as keyof typeof tokens]) {
+        errors.push(`Missing required property: ${prop}`);
+      }
+    }
+
+    // Validate HSL color format
+    for (const [key, value] of Object.entries(tokens)) {
+      if (typeof value === 'string' && !value.match(/^hsl\(\s*\d+\s*,\s*\d+%\s*,\s*\d+%\s*\)$/)) {
+        errors.push(`Invalid HSL format for ${key}: ${value}`);
+      }
+    }
+
+  } catch (error) {
+    errors.push(`Theme validation failed: ${error}`);
+  }
+
+  return {
+    isValid: errors.length === 0,
+    errors
+  };
+}
+
+// Runtime theme switcher with validation
+export function switchTheme(theme: string): { success: boolean; error?: string } {
+  if (!isValidTheme(theme)) {
+    return {
+      success: false,
+      error: `Invalid theme: ${theme}. Supported themes: ${SUPPORTED_THEMES.join(', ')}`
+    };
+  }
+
+  const validation = validateThemeIntegrity(theme);
+  if (!validation.isValid) {
+    return {
+      success: false,
+      error: `Theme integrity check failed: ${validation.errors.join(', ')}`
+    };
+  }
+
+  // Apply theme if we're in a browser environment
+  if (typeof document !== 'undefined') {
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+
+  return { success: true };
+}
+
 // Export CSS as a string (for build systems)
 export const lightThemeCSS = generateCSSCustomProperties('light');
 export const darkThemeCSS = generateCSSCustomProperties('dark');
-export const completeThemeCSS = generateThemeCSS();
+export const highContrastThemeCSS = generateCSSCustomProperties('high-contrast');
+export const allThemesCSS = generateAllThemesCSS();
+export const completeThemeCSS = generateThemeCSS(); // backwards compatibility
 export const buttonComponentCSS = generateButtonCSS();
 
 // Combined export for all CSS
@@ -178,10 +287,18 @@ export function writeCSSToFile(css: string, filename: string): void {
 
 // Generate all CSS files for distribution
 export function generateDistributionCSS(): Record<string, string> {
+  // Import DaisyUI integration
+  const { modernBasisThemeCSS } = require('./daisyui-css.js');
+
   return {
-    'tokens.css': completeThemeCSS,
+    // DaisyUI-compatible theme-only CSS (recommended)
+    'daisyui-themes.css': modernBasisThemeCSS,
+
+    // Legacy CSS (includes all component styles - not recommended)
+    'tokens.css': allThemesCSS,
     'tokens-light.css': lightThemeCSS,
     'tokens-dark.css': darkThemeCSS,
+    'tokens-high-contrast.css': highContrastThemeCSS,
     'button.css': buttonComponentCSS,
     'all.css': allTokensCSS,
   };

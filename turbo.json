@@ -127,7 +127,7 @@
       "inputs": [
         "src/**/*.ts",
         "packages/tokens/src/**/*.ts",
-        "packages/token-schemas/src/**/*.ts"
+        "packages/components/src/schemas/**/*.ts"
       ],
       "cache": true
     },
@@ -136,8 +136,7 @@
       "outputs": [],
       "inputs": [
         "packages/tokens/src/**/*.ts",
-        "packages/token-schemas/src/**/*.ts",
-        "packages/token-schemas/scripts/**/*.ts"
+        "packages/components/src/schemas/**/*.ts"
       ],
       "cache": true
     }

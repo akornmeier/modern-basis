@@ -1,8 +1,8 @@
-import type { Preview } from '@storybook/web-components';
-import { setCustomElementsManifest } from '@storybook/web-components';
+import { withThemeByDataAttribute } from '@storybook/addon-themes';
+import type { Preview, WebComponentsRenderer } from '@storybook/web-components-vite';
 
-// Import design tokens CSS
-import '@modern-basis/tokens/dist/tokens.css';
+// Import our DaisyUI themes
+import '@modern-basis/tokens/dist/daisyui-themes.css';
 
 // Import web components
 import '@modern-basis/components';
@@ -20,31 +20,16 @@ const preview: Preview = {
       },
       expanded: true,
     },
-    docs: {
-      extractComponentDescription: (component, { notes }) => {
-        if (notes) {
-          return typeof notes === 'string' ? notes : notes.markdown || notes.text;
-        }
-        return null;
-      },
-    },
-    backgrounds: {
-      default: 'light',
-      values: [
-        {
-          name: 'light',
-          value: 'hsl(0, 0%, 100%)',
+    decorators: [
+      withThemeByDataAttribute<WebComponentsRenderer>({
+        themes: {
+          'modern-light': 'modern-basis-light',
+          'modern-dark': 'modern-basis-dark',
+          'modern-high-contrast': 'modern-basis-high-contrast',
         },
-        {
-          name: 'dark',
-          value: 'hsl(222, 84%, 5%)',
-        },
-        {
-          name: 'neutral',
-          value: 'hsl(210, 40%, 98%)',
-        },
-      ],
-    },
+        defaultTheme: 'modern-light',
+      })
+    ],
     viewport: {
       viewports: {
         mobile: {
@@ -78,7 +63,7 @@ const preview: Preview = {
       },
     },
     a11y: {
-      element: '#storybook-root',
+      context: '#storybook-root',
       config: {},
       options: {},
       manual: true,
@@ -88,45 +73,19 @@ const preview: Preview = {
   globalTypes: {
     theme: {
       description: 'Global theme for components',
-      defaultValue: 'light',
+      defaultValue: 'modern-light',
       toolbar: {
         title: 'Theme',
         icon: 'circlehollow',
         items: [
-          { value: 'light', left: '☀️', title: 'Light' },
-          { value: 'dark', left: '🌙', title: 'Dark' },
+          { value: 'modern-light', left: '☀️', title: 'Light' },
+          { value: 'modern-dark', left: '🌙', title: 'Dark' },
+          { value: 'modern-high-contrast', left: '⚫', title: 'High Contrast' },
         ],
         dynamicTitle: true,
       },
     },
   },
-  
-  decorators: [
-    (story, context) => {
-      // Apply theme to the story
-      const theme = context.globals.theme || 'light';
-      
-      return `
-        <div class="storybook-wrapper" data-theme="${theme}">
-          <style>
-            .storybook-wrapper {
-              min-height: 100vh;
-              padding: 1rem;
-              background-color: var(--base-100, hsl(0, 0%, 100%));
-              color: var(--base-content, hsl(215, 28%, 17%));
-              transition: background-color 0.3s ease, color 0.3s ease;
-            }
-            
-            .storybook-wrapper[data-theme="dark"] {
-              background-color: var(--base-100-dark, hsl(222, 84%, 5%));
-              color: var(--base-content-dark, hsl(220, 13%, 91%));
-            }
-          </style>
-          ${story()}
-        </div>
-      `;
-    },
-  ],
 };
 
 export default preview;
