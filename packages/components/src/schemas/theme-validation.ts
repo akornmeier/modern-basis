@@ -6,19 +6,17 @@ import { z } from 'zod';
 
 // Import strongly-typed theme definitions from tokens package
 // Note: This creates a one-way dependency (schemas can reference tokens, but not vice versa)
-const SUPPORTED_THEMES = ['light', 'dark', 'high-contrast'] as const;
+const SUPPORTED_THEMES = ['modern-light', 'modern-dark', 'modern-high-contrast'] as const;
 type SupportedTheme = typeof SUPPORTED_THEMES[number];
 
 // Theme schema for strict validation
 export const themeSchema = z.enum(SUPPORTED_THEMES, {
-  errorMap: (issue, ctx) => ({
-    message: `Invalid theme "${ctx.data}". Supported themes: ${SUPPORTED_THEMES.join(', ')}`
-  })
+  message: `Supported themes: ${SUPPORTED_THEMES.join(', ')}`
 });
 
 // Theme configuration schema for component props
 export const themeConfigSchema = z.object({
-  theme: themeSchema.optional().default('light'),
+  theme: themeSchema.optional().default('modern-light'),
   'data-theme': themeSchema.optional(), // For HTML data attribute
   systemTheme: z.boolean().optional().default(false), // Respect system preference
 });
@@ -66,11 +64,16 @@ export function validateThemeAttribute(element: Record<string, any>): {
     }
   }
 
-  return {
+  const result: { isValid: boolean; warnings: string[]; validatedTheme?: SupportedTheme } = {
     isValid: warnings.length === 0,
-    warnings,
-    validatedTheme
+    warnings
   };
+
+  if (validatedTheme) {
+    result.validatedTheme = validatedTheme;
+  }
+
+  return result;
 }
 
 // Enhanced component prop validation with theme support
@@ -123,12 +126,12 @@ export function generateThemeClasses(theme: SupportedTheme): string[] {
   const classes: string[] = [];
 
   // Add theme-specific classes
-  if (theme !== 'light') {
+  if (theme !== 'modern-light') {
     classes.push(`theme-${theme}`);
   }
 
   // Add accessibility classes for high contrast
-  if (theme === 'high-contrast') {
+  if (theme === 'modern-high-contrast') {
     classes.push('wcag-aaa', 'high-contrast-mode');
   }
 
@@ -137,19 +140,23 @@ export function generateThemeClasses(theme: SupportedTheme): string[] {
 
 // Theme switcher validation
 export function validateThemeSwitch(
-  currentTheme: SupportedTheme,
+  _currentTheme: SupportedTheme,
   newTheme: string
 ): { success: boolean; theme?: SupportedTheme; error?: string } {
   const validation = validateTheme(newTheme);
 
   if (!validation.success) {
-    return { success: false, error: validation.error };
+    const result: { success: boolean; theme?: SupportedTheme; error?: string } = { success: false };
+    if (validation.error) {
+      result.error = validation.error;
+    }
+    return result;
   }
 
   // Additional validation logic could go here
   // (e.g., checking if theme switching is allowed in current context)
 
-  return { success: true, theme: validation.data };
+  return { success: true, theme: validation.data as SupportedTheme };
 }
 
 // Export types for use in other schemas

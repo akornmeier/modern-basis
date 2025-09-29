@@ -44,13 +44,13 @@ type Story = StoryObj;
 
 export const WebComponents: Story = {
   render: () => `
-    <div style="display: flex; flex-direction: column; gap: 2rem;">
+    <div class="flex flex-col gap-8">
       <div>
-        <h3>Vanilla Web Components</h3>
-        <p>Direct usage of web components with standard HTML/JavaScript:</p>
-        
-        <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
-          <code style="display: block; white-space: pre-wrap; font-family: monospace;">${`<!-- HTML -->
+        <h3 class="text-2xl font-bold mb-4">Vanilla Web Components</h3>
+        <p class="mb-4">Direct usage of web components with standard HTML/JavaScript:</p>
+
+        <div class="mockup-code bg-base-200 mb-4">
+          <pre><code>${`<!-- HTML -->
 <modern-button variant="primary" size="lg">
   Click me
 </modern-button>
@@ -61,24 +61,26 @@ export const WebComponents: Story = {
   button.addEventListener('click', (e) => {
     console.log('Button clicked!', e.detail);
   });
-  
+
   // Dynamic property updates
   button.disabled = true;
   button.loading = false;
-</script>`}</code>
+</script>`}</code></pre>
         </div>
-        
-        <div style="border: 1px dashed #ccc; padding: 1rem; border-radius: 8px;">
-          <h4>Live Example:</h4>
-          <div style="display: flex; gap: 1rem; align-items: center; margin: 1rem 0;">
-            <modern-button variant="primary" size="lg" id="vanilla-example">
-              Click me
-            </modern-button>
-            <button onclick="
-              const btn = document.getElementById('vanilla-example');
-              btn.loading = !btn.loading;
-              setTimeout(() => btn.loading = false, 2000);
-            ">Toggle Loading</button>
+
+        <div class="card bg-base-100 border border-base-300">
+          <div class="card-body">
+            <h4 class="card-title">Live Example:</h4>
+            <div class="flex gap-4 items-center flex-wrap">
+              <modern-button variant="primary" size="lg" id="vanilla-example">
+                Click me
+              </modern-button>
+              <button class="btn btn-secondary" onclick="
+                const btn = document.getElementById('vanilla-example');
+                btn.loading = !btn.loading;
+                setTimeout(() => btn.loading = false, 2000);
+              ">Toggle Loading</button>
+            </div>
           </div>
         </div>
       </div>
@@ -95,13 +97,13 @@ export const WebComponents: Story = {
 
 export const AngularIntegration: Story = {
   render: () => `
-    <div style="display: flex; flex-direction: column; gap: 2rem;">
+    <div class="flex flex-col gap-8">
       <div>
-        <h3>Angular Integration</h3>
-        <p>Using the <code>@modern-basis/angular</code> package:</p>
-        
-        <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
-          <code style="display: block; white-space: pre-wrap; font-family: monospace;">${`// 1. Install the package
+        <h3 class="text-2xl font-bold mb-4">Angular Integration</h3>
+        <p class="mb-4">Using the <code class="badge badge-neutral">@modern-basis/angular</code> package:</p>
+
+        <div class="mockup-code bg-base-200 mb-4">
+          <pre><code>${`// 1. Install the package
 npm install @modern-basis/angular
 
 // 2. Import the module
@@ -116,7 +118,7 @@ export class MyModule { }
 // 3. Use in templates
 @Component({
   template: \`
-    <modern-button 
+    <modern-button
       variant="primary"
       [size]="buttonSize"
       [disabled]="isDisabled"
@@ -132,33 +134,35 @@ export class MyComponent {
   isDisabled = false;
   isLoading = false;
   buttonText = 'Angular Button';
-  
+
   handleClick(event: Event) {
     console.log('Angular button clicked!', event);
   }
-  
+
   handleFocus(event: Event) {
     console.log('Angular button focused!', event);
   }
-}`}</code>
+}`}</code></pre>
         </div>
-        
-        <div style="border: 1px dashed #ccc; padding: 1rem; border-radius: 8px;">
-          <h4>Preview (simulated Angular behavior):</h4>
-          <div style="display: flex; gap: 1rem; align-items: center; margin: 1rem 0;">
-            <modern-button variant="primary" size="md">
-              Angular Button
-            </modern-button>
-            <modern-button variant="secondary" disabled>
-              Disabled via [disabled]="true"
-            </modern-button>
-            <modern-button variant="accent" loading>
-              Loading via [loading]="true"
-            </modern-button>
+
+        <div class="card bg-base-100 border border-base-300">
+          <div class="card-body">
+            <h4 class="card-title">Preview (simulated Angular behavior):</h4>
+            <div class="flex gap-4 items-center flex-wrap mb-4">
+              <modern-button variant="primary" size="md">
+                Angular Button
+              </modern-button>
+              <modern-button variant="secondary" disabled>
+                Disabled via [disabled]="true"
+              </modern-button>
+              <modern-button variant="accent" loading>
+                Loading via [loading]="true"
+              </modern-button>
+            </div>
+            <p class="text-sm opacity-75">
+              Angular wrapper provides property binding, event outputs, and TypeScript integration
+            </p>
           </div>
-          <p style="font-size: 0.875rem; color: #666;">
-            Angular wrapper provides property binding, event outputs, and TypeScript integration
-          </p>
         </div>
       </div>
     </div>
@@ -174,13 +178,13 @@ export class MyComponent {
 
 export const VueIntegration: Story = {
   render: () => `
-    <div style="display: flex; flex-direction: column; gap: 2rem;">
+    <div class="flex flex-col gap-8">
       <div>
-        <h3>Vue Integration</h3>
-        <p>Using the <code>@modern-basis/vue</code> package:</p>
-        
-        <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
-          <code style="display: block; white-space: pre-wrap; font-family: monospace;">${`// 1. Install the package
+        <h3 class="text-2xl font-bold mb-4">Vue Integration</h3>
+        <p class="mb-4">Using the <code class="badge badge-neutral">@modern-basis/vue</code> package:</p>
+
+        <div class="mockup-code bg-base-200 mb-4">
+          <pre><code>${`// 1. Install the package
 npm install @modern-basis/vue
 
 // 2. Import and register (Option A: Global)
@@ -195,7 +199,7 @@ app.use(ModernBasisPlugin);
   <Button
     variant="primary"
     :size="buttonSize"
-    :disabled="isDisabled" 
+    :disabled="isDisabled"
     :loading="isLoading"
     @click="handleClick"
     @focus="handleFocus">
@@ -224,25 +228,27 @@ function handleFocus(event: Event) {
 // Alternative: Direct component import
 <script setup>
 import Button from '@modern-basis/vue/components/Button.vue';
-</script>`}</code>
+</script>`}</code></pre>
         </div>
-        
-        <div style="border: 1px dashed #ccc; padding: 1rem; border-radius: 8px;">
-          <h4>Preview (simulated Vue behavior):</h4>
-          <div style="display: flex; gap: 1rem; align-items: center; margin: 1rem 0;">
-            <modern-button variant="primary" size="md">
-              Vue Button
-            </modern-button>
-            <modern-button variant="secondary" disabled>
-              Disabled via :disabled="true"
-            </modern-button>
-            <modern-button variant="accent" loading>
-              Loading via :loading="true"
-            </modern-button>
+
+        <div class="card bg-base-100 border border-base-300">
+          <div class="card-body">
+            <h4 class="card-title">Preview (simulated Vue behavior):</h4>
+            <div class="flex gap-4 items-center flex-wrap mb-4">
+              <modern-button variant="primary" size="md">
+                Vue Button
+              </modern-button>
+              <modern-button variant="secondary" disabled>
+                Disabled via :disabled="true"
+              </modern-button>
+              <modern-button variant="accent" loading>
+                Loading via :loading="true"
+              </modern-button>
+            </div>
+            <p class="text-sm opacity-75">
+              Vue wrapper provides reactive props, event emitters, and composition API support
+            </p>
           </div>
-          <p style="font-size: 0.875rem; color: #666;">
-            Vue wrapper provides reactive props, event emitters, and composition API support
-          </p>
         </div>
       </div>
     </div>
@@ -258,13 +264,13 @@ import Button from '@modern-basis/vue/components/Button.vue';
 
 export const ReactIntegration: Story = {
   render: () => `
-    <div style="display: flex; flex-direction: column; gap: 2rem;">
+    <div class="flex flex-col gap-8">
       <div>
-        <h3>React Integration</h3>
-        <p>Direct usage of web components in React (future React wrapper planned):</p>
-        
-        <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
-          <code style="display: block; white-space: pre-wrap; font-family: monospace;">${`// 1. Install core components
+        <h3 class="text-2xl font-bold mb-4">React Integration</h3>
+        <p class="mb-4">Direct usage of web components in React (future React wrapper planned):</p>
+
+        <div class="mockup-code bg-base-200 mb-4">
+          <pre><code>${`// 1. Install core components
 npm install @modern-basis/components
 
 // 2. Import and register web components
@@ -314,25 +320,27 @@ function App() {
       React Button
     </ModernButton>
   );
-}`}</code>
+}`}</code></pre>
         </div>
-        
-        <div style="border: 1px dashed #ccc; padding: 1rem; border-radius: 8px;">
-          <h4>Preview (direct web component usage):</h4>
-          <div style="display: flex; gap: 1rem; align-items: center; margin: 1rem 0;">
-            <modern-button variant="primary" size="md">
-              React-style Button
-            </modern-button>
-            <modern-button variant="secondary" disabled>
-              disabled={true}
-            </modern-button>
-            <modern-button variant="accent" loading>
-              loading={true}
-            </modern-button>
+
+        <div class="card bg-base-100 border border-base-300">
+          <div class="card-body">
+            <h4 class="card-title">Preview (direct web component usage):</h4>
+            <div class="flex gap-4 items-center flex-wrap mb-4">
+              <modern-button variant="primary" size="md">
+                React-style Button
+              </modern-button>
+              <modern-button variant="secondary" disabled>
+                disabled={true}
+              </modern-button>
+              <modern-button variant="accent" loading>
+                loading={true}
+              </modern-button>
+            </div>
+            <p class="text-sm opacity-75">
+              React integration works directly with web components. A dedicated React wrapper is planned for v2.
+            </p>
           </div>
-          <p style="font-size: 0.875rem; color: #666;">
-            React integration works directly with web components. A dedicated React wrapper is planned for v2.
-          </p>
         </div>
       </div>
     </div>
@@ -348,80 +356,82 @@ function App() {
 
 export const FormIntegration: Story = {
   render: () => `
-    <div style="display: flex; flex-direction: column; gap: 2rem;">
+    <div class="flex flex-col gap-8">
       <div>
-        <h3>Form Integration Examples</h3>
-        <p>Modern Basis buttons work seamlessly with forms across all frameworks:</p>
-        
-        <div style="display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+        <h3 class="text-2xl font-bold mb-4">Form Integration Examples</h3>
+        <p class="mb-4">Modern Basis buttons work seamlessly with forms across all frameworks:</p>
+
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <!-- Vanilla Form -->
-          <div style="border: 1px solid #ddd; padding: 1rem; border-radius: 8px;">
-            <h4>Vanilla HTML Form</h4>
-            <form id="vanilla-form" style="display: flex; flex-direction: column; gap: 1rem;">
-              <input type="text" placeholder="Name" required style="padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
-              <input type="email" placeholder="Email" required style="padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
-              
-              <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
-                <modern-button type="reset" variant="ghost">Reset</modern-button>
-                <modern-button type="submit" variant="primary">Submit</modern-button>
-              </div>
-            </form>
-            
-            <script>
-              document.getElementById('vanilla-form')?.addEventListener('submit', (e) => {
-                e.preventDefault();
-                alert('Vanilla form submitted!');
-              });
-            </script>
+          <div class="card bg-base-100 border border-base-300">
+            <div class="card-body">
+              <h4 class="card-title">Vanilla HTML Form</h4>
+              <form id="vanilla-form" class="flex flex-col gap-4">
+                <input type="text" placeholder="Name" required class="input input-bordered w-full">
+                <input type="email" placeholder="Email" required class="input input-bordered w-full">
+
+                <div class="flex gap-2 justify-end">
+                  <modern-button type="reset" variant="ghost">Reset</modern-button>
+                  <modern-button type="submit" variant="primary">Submit</modern-button>
+                </div>
+              </form>
+
+              <script>
+                document.getElementById('vanilla-form')?.addEventListener('submit', (e) => {
+                  e.preventDefault();
+                  alert('Vanilla form submitted!');
+                });
+              </script>
+            </div>
           </div>
-          
-          <!-- Simulated Framework Forms -->
-          <div style="border: 1px solid #ddd; padding: 1rem; border-radius: 8px;">
-            <h4>Angular Reactive Form</h4>
-            <div style="background: #f8f9fa; padding: 0.5rem; border-radius: 4px; margin: 0.5rem 0;">
-              <code style="font-size: 0.75rem; display: block;">${`<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
-  <input formControlName="name" placeholder="Name">
-  <input formControlName="email" placeholder="Email">
-  
-  <modern-button 
-    type="submit" 
-    variant="primary"
+
+          <!-- Angular Form -->
+          <div class="card bg-base-100 border border-base-300">
+            <div class="card-body">
+              <h4 class="card-title">Angular Reactive Form</h4>
+              <div class="mockup-code bg-base-200 mb-4 text-xs">
+                <pre><code>${`<form [formGroup]="myForm"
+  (ngSubmit)="onSubmit()">
+  <input formControlName="name">
+  <modern-button
+    type="submit"
     [disabled]="myForm.invalid">
     Submit
   </modern-button>
-</form>`}</code>
+</form>`}</code></pre>
+              </div>
+
+              <form class="flex flex-col gap-4">
+                <input type="text" placeholder="Name (simulated)" class="input input-bordered w-full">
+                <input type="email" placeholder="Email (simulated)" class="input input-bordered w-full">
+
+                <modern-button type="submit" variant="primary">Angular Submit</modern-button>
+              </form>
             </div>
-            
-            <form style="display: flex; flex-direction: column; gap: 1rem;">
-              <input type="text" placeholder="Name (simulated)" style="padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
-              <input type="email" placeholder="Email (simulated)" style="padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
-              
-              <modern-button type="submit" variant="primary">Angular Submit</modern-button>
-            </form>
           </div>
-          
-          <div style="border: 1px solid #ddd; padding: 1rem; border-radius: 8px;">
-            <h4>Vue Form</h4>
-            <div style="background: #f8f9fa; padding: 0.5rem; border-radius: 4px; margin: 0.5rem 0;">
-              <code style="font-size: 0.75rem; display: block;">${`<form @submit.prevent="handleSubmit">
-  <input v-model="form.name" placeholder="Name">
-  <input v-model="form.email" placeholder="Email">
-  
-  <Button 
-    type="submit" 
-    variant="primary"
+
+          <!-- Vue Form -->
+          <div class="card bg-base-100 border border-base-300">
+            <div class="card-body">
+              <h4 class="card-title">Vue Form</h4>
+              <div class="mockup-code bg-base-200 mb-4 text-xs">
+                <pre><code>${`<form @submit.prevent="handleSubmit">
+  <input v-model="form.name">
+  <Button
+    type="submit"
     :disabled="!isFormValid">
     Submit
   </Button>
-</form>`}</code>
+</form>`}</code></pre>
+              </div>
+
+              <form class="flex flex-col gap-4">
+                <input type="text" placeholder="Name (simulated)" class="input input-bordered w-full">
+                <input type="email" placeholder="Email (simulated)" class="input input-bordered w-full">
+
+                <modern-button type="submit" variant="primary">Vue Submit</modern-button>
+              </form>
             </div>
-            
-            <form style="display: flex; flex-direction: column; gap: 1rem;">
-              <input type="text" placeholder="Name (simulated)" style="padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
-              <input type="email" placeholder="Email (simulated)" style="padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
-              
-              <modern-button type="submit" variant="primary">Vue Submit</modern-button>
-            </form>
           </div>
         </div>
       </div>
@@ -438,22 +448,22 @@ export const FormIntegration: Story = {
 
 export const TypeScriptSupport: Story = {
   render: () => `
-    <div style="display: flex; flex-direction: column; gap: 2rem;">
+    <div class="flex flex-col gap-8">
       <div>
-        <h3>TypeScript Integration</h3>
-        <p>Full TypeScript support across all packages with proper type definitions:</p>
-        
-        <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
-          <code style="display: block; white-space: pre-wrap; font-family: monospace;">${`// Type imports available from all packages
-import type { 
-  ButtonVariant, 
-  ButtonSize 
+        <h3 class="text-2xl font-bold mb-4">TypeScript Integration</h3>
+        <p class="mb-4">Full TypeScript support across all packages with proper type definitions:</p>
+
+        <div class="mockup-code bg-base-200 mb-4">
+          <pre><code>${`// Type imports available from all packages
+import type {
+  ButtonVariant,
+  ButtonSize
 } from '@modern-basis/components';
 
 // Angular
 import type { ButtonComponent } from '@modern-basis/angular';
 
-// Vue  
+// Vue
 import type { ModernBasisOptions } from '@modern-basis/vue';
 
 // Type-safe usage
@@ -464,25 +474,29 @@ const invalid: ButtonVariant = 'purple';  // ❌ Type error
 // Event typing
 button.addEventListener('click', (event: CustomEvent<{
   variant: ButtonVariant;
-  size: ButtonSize; 
+  size: ButtonSize;
   originalEvent: Event;
 }>) => {
   // Fully typed event details
   console.log(event.detail.variant);
-});`}</code>
+});`}</code></pre>
         </div>
-        
-        <div style="border: 1px dashed #ccc; padding: 1rem; border-radius: 8px;">
-          <h4>Available Types:</h4>
-          <ul style="margin: 0; padding-left: 1.5rem;">
-            <li><code>ButtonVariant</code>: 'primary' | 'secondary' | 'accent' | 'neutral' | 'ghost' | 'link'</li>
-            <li><code>ButtonSize</code>: 'xs' | 'sm' | 'md' | 'lg' | 'xl'</li>
-            <li><code>ModernBasisOptions</code>: Vue plugin configuration</li>
-          </ul>
-          
-          <modern-button variant="primary">
-            TypeScript-enabled Button
-          </modern-button>
+
+        <div class="card bg-base-100 border border-base-300">
+          <div class="card-body">
+            <h4 class="card-title">Available Types:</h4>
+            <ul class="list-disc list-inside space-y-2">
+              <li><code class="badge badge-neutral">ButtonVariant</code>: 'primary' | 'secondary' | 'accent' | 'neutral' | 'ghost' | 'link'</li>
+              <li><code class="badge badge-neutral">ButtonSize</code>: 'xs' | 'sm' | 'md' | 'lg' | 'xl'</li>
+              <li><code class="badge badge-neutral">ModernBasisOptions</code>: Vue plugin configuration</li>
+            </ul>
+
+            <div class="divider"></div>
+
+            <modern-button variant="primary">
+              TypeScript-enabled Button
+            </modern-button>
+          </div>
         </div>
       </div>
     </div>

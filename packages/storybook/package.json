@@ -33,6 +33,7 @@
     "@storybook/addon-themes": "^9.1.8",
     "@storybook/test-runner": "^0.23.0",
     "@storybook/web-components-vite": "^9.1.8",
+    "@tailwindcss/vite": "^4.1.13",
     "axe-playwright": "^2.0.0",
     "commander": "^11.0.0",
     "eslint-plugin-storybook": "9.1.8",

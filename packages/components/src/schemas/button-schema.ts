@@ -6,8 +6,7 @@ import {
   colorVariantSchema,
   sizeSchema,
   styleVariantSchema,
-  layoutModifierSchema,
-  componentStateSchema
+  layoutModifierSchema
 } from './base-schemas.js';
 import { themeSchema, validateComponentWithTheme } from './theme-validation.js';
 
@@ -25,7 +24,7 @@ export const buttonPropsSchema = z.object({
   loading: z.boolean().optional().default(false),
 
   // Theme props
-  theme: themeSchema.optional().default('light'),
+  theme: themeSchema.optional().default('modern-light'),
   'data-theme': themeSchema.optional(), // HTML data attribute
 
   // HTML props
@@ -66,9 +65,9 @@ export function validateButtonProps(props: unknown) {
 // Theme-aware button validation
 export function validateButtonPropsWithTheme(props: unknown, options?: {
   enableThemeValidation?: boolean;
-  defaultTheme?: 'light' | 'dark' | 'high-contrast';
+  defaultTheme?: 'modern-light' | 'modern-dark' | 'modern-high-contrast';
 }) {
-  return validateComponentWithTheme(props, buttonPropsSchema, options);
+  return validateComponentWithTheme(props as Record<string, any>, buttonPropsSchema, options);
 }
 
 /**
@@ -150,12 +149,12 @@ export function generateButtonClasses(props: Partial<z.infer<typeof buttonPropsS
   }
 
   // Add theme classes
-  if (props.theme && props.theme !== 'light') {
+  if (props.theme && props.theme !== 'modern-light') {
     classes.push(`theme-${props.theme}`);
   }
 
   // Add accessibility classes for high contrast
-  if (props.theme === 'high-contrast') {
+  if (props.theme === 'modern-high-contrast') {
     classes.push('wcag-aaa', 'high-contrast-mode');
   }
 

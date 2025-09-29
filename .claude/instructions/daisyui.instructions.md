@@ -13,6 +13,8 @@ daisyUI 5 provides class names for common UI components
 - [daisyUI 5 release notes](https://daisyui.com/docs/v5/)
 - [daisyUI 4 to 5 upgrade guide](https://daisyui.com/docs/upgrade/)
 
+**IMPORTANT**: ALWAYS use the most recent version of the DaisyUI package and the most recent version of this instruction file
+
 ## daisyUI 5 install notes
 [install guide](https://daisyui.com/docs/install/)
 1. daisyUI 5 requires Tailwind CSS 4

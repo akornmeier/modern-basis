@@ -190,7 +190,7 @@ describe('ModernButton Component', () => {
       // The button component dispatches its own custom click event
       expect(clickSpy).toHaveBeenCalledTimes(1);
 
-      const event = clickSpy.mock.calls[0][0];
+      const event = clickSpy.mock.calls[0]?.[0];
       expect(event.detail).toEqual({
         variant: 'primary',
         size: 'md',
@@ -401,7 +401,6 @@ describe('ModernButton Component', () => {
       await elementUpdated(element);
 
       const content = element.shadowRoot?.querySelector('.content');
-      const computedStyle = getComputedStyle(content as Element);
 
       // The CSS rule sets opacity to 0 when loading
       expect(element.loading).toBe(true);
@@ -583,7 +582,7 @@ describe('ModernButton Component', () => {
   describe('Edge Cases and Error Handling', () => {
     it('should handle null/undefined property values gracefully', async () => {
       // Test with undefined values
-      element.ariaLabelText = undefined;
+      delete (element as any).ariaLabelText;
       await elementUpdated(element);
 
       const buttonEl = element.shadowRoot?.querySelector('button');

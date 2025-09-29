@@ -167,7 +167,7 @@ export function validateInlineStyles(styleString: string): AttributeWarning[] {
   declarations.forEach(declaration => {
     const [property] = declaration.split(':').map(part => part.trim());
 
-    if (VISUAL_STYLE_PROPERTIES.includes(property)) {
+    if (property && VISUAL_STYLE_PROPERTIES.includes(property)) {
       warnings.push({
         attribute: 'style',
         value: declaration,

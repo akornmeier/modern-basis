@@ -2,7 +2,7 @@
  * Synchronous button validation with attribute warnings
  * For testing and environments where async imports aren't available
  */
-import { z } from 'zod';
+// Remove unused import
 import { buttonPropsSchema } from './button-schema.js';
 import { validateHTMLAttributes, logAttributeWarnings } from './attribute-warnings.js';
 

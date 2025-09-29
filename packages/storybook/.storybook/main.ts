@@ -19,6 +19,13 @@ const config: StorybookConfig = {
 
   viteFinal: async (config) => {
     // Customize the Vite config for Storybook
+    config.plugins = config.plugins || [];
+
+    // Import Tailwind CSS dynamically
+    const { default: tailwindcss } = await import('@tailwindcss/vite');
+    config.plugins.push(tailwindcss());
+
+
     if (config.resolve) {
       config.resolve.alias = {
         ...config.resolve.alias,

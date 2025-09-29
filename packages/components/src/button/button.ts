@@ -30,6 +30,9 @@ export class ModernButton extends LitElement {
       /* Base host styling */
       display: inline-block;
       vertical-align: middle;
+
+      /* Ensure CSS custom properties are inherited from document */
+      /* This allows theme tokens to pierce the shadow DOM */
     }
 
     :host([hidden]) {

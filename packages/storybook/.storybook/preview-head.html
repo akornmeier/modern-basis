@@ -1,19 +1,18 @@
-<!-- TailwindCSS for DaisyUI -->
+<!-- Tailwind CSS Play CDN for Storybook stories -->
 <script src="https://cdn.tailwindcss.com"></script>
 
-<!-- DaisyUI CSS -->
-<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+<!-- DaisyUI component styles - loaded BEFORE our custom themes -->
+<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
 
-<!-- TailwindCSS Configuration for DaisyUI -->
-<script>
-  tailwind.config = {
-    plugins: [daisyui],
-    daisyui: {
-      themes: ["modern-light", "modern-dark", "modern-high-contrast"],
-      base: true,
-      styled: true,
-      utils: true,
-      logs: false,
-    },
+<style>
+  /* Base styles for document */
+  @layer base {
+  :root, [data-theme] {
+    background-color: var(--base-100)!important;
+    color: var(--base-content)!important;
   }
-</script>
+}
+
+  /* IMPORTANT: Our custom theme CSS will be injected by preview.ts AFTER this
+     and will override DaisyUI's default theme colors while keeping component styles */
+</style>

@@ -21,8 +21,6 @@ describe('Attribute Warnings', () => {
   beforeEach(() => {
     consoleSpy.warn.mockClear();
     consoleSpy.error.mockClear();
-    console.warn = consoleSpy.warn;
-    console.error = consoleSpy.error;
   });
 
   afterEach(() => {
@@ -42,8 +40,8 @@ describe('Attribute Warnings', () => {
 
       expect(warnings).toHaveLength(4);
       expect(warnings.map(w => w.attribute)).toEqual(['color', 'width', 'bgcolor', 'align']);
-      expect(warnings[0].severity).toBe('warning');
-      expect(warnings[0].message).toContain('override design system colors');
+      expect(warnings[0]?.severity).toBe('warning');
+      expect(warnings[0]?.message).toContain('override design system colors');
     });
 
     it('ignores allowed attributes', () => {
@@ -58,7 +56,7 @@ describe('Attribute Warnings', () => {
       });
 
       expect(warnings).toHaveLength(1);
-      expect(warnings[0].attribute).toBe('width');
+      expect(warnings[0]?.attribute).toBe('width');
     });
 
     it('ignores empty or null values', () => {
@@ -72,7 +70,7 @@ describe('Attribute Warnings', () => {
       const warnings = validateHTMLAttributes(element);
 
       expect(warnings).toHaveLength(1);
-      expect(warnings[0].attribute).toBe('bgcolor');
+      expect(warnings[0]?.attribute).toBe('bgcolor');
     });
 
     it('handles case insensitive attributes', () => {
@@ -146,7 +144,7 @@ describe('Attribute Warnings', () => {
       logAttributeWarnings(warnings, 'TestComponent');
 
       expect(consoleSpy.warn).toHaveBeenCalled();
-      const loggedMessage = consoleSpy.warn.mock.calls[0][0];
+      const loggedMessage = consoleSpy.warn.mock.calls[0]?.[0];
       expect(loggedMessage).toContain('⚠️ Design System Warning in <TestComponent>');
     });
 
@@ -164,7 +162,7 @@ describe('Attribute Warnings', () => {
       logAttributeWarnings(warnings, 'TestComponent', { logLevel: 'error' });
 
       expect(consoleSpy.error).toHaveBeenCalled();
-      const loggedMessage = consoleSpy.error.mock.calls[0][0];
+      const loggedMessage = consoleSpy.error.mock.calls[0]?.[0];
       expect(loggedMessage).toContain('🚨 Design System Warning in <TestComponent>');
     });
 
@@ -280,8 +278,8 @@ describe('Attribute Warnings', () => {
       const element = { align: 'center' };
       const warnings = validateHTMLAttributes(element);
 
-      expect(warnings[0].designSystemAlternative).toContain('flex justify-*');
-      expect(warnings[0].suggestion).toContain('CSS flexbox');
+      expect(warnings[0]?.designSystemAlternative).toContain('flex justify-*');
+      expect(warnings[0]?.suggestion).toContain('CSS flexbox');
     });
 
     it('handles complex inline styles', () => {

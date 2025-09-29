@@ -15,8 +15,6 @@ describe('Button Schema with Attribute Warnings', () => {
   beforeEach(() => {
     consoleSpy.warn.mockClear();
     consoleSpy.error.mockClear();
-    console.warn = consoleSpy.warn;
-    console.error = consoleSpy.error;
   });
 
   afterEach(() => {
@@ -82,7 +80,7 @@ describe('Button Schema with Attribute Warnings', () => {
 
       expect(result.success).toBe(false);
       expect(result.error).toBeDefined();
-      expect(result.error.issues[0].message).toContain('HTML color attribute can override design system colors');
+      expect(result.error?.issues[0]?.message).toContain('HTML color attribute can override design system colors');
     });
 
     it('respects silent logging', () => {

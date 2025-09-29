@@ -35,7 +35,7 @@ Develop a theme switcher web component that enables Modern Basis design system u
 
 ## Technical Context
 **Language/Version**: TypeScript 5.x, Lit 3+
-**Primary Dependencies**: Lit 3+, DaisyUI 4.12.10, Modern Basis tokens, theme-change (reference implementation)
+**Primary Dependencies**: Lit 3+, DaisyUI 5.1.25, Modern Basis tokens, theme-change (reference implementation)
 **Storage**: localStorage for theme persistence
 **Testing**: Vitest for unit tests, Playwright for E2E tests
 **Target Platform**: Web browsers (Chrome 90+, Firefox 88+, Safari 14+)
@@ -251,8 +251,8 @@ packages/
 **Phase Status**:
 - [x] Phase 0: Research complete (/plan command)
 - [x] Phase 1: Design complete (/plan command)
-- [ ] Phase 2: Task planning complete (/plan command - describe approach only)
-- [ ] Phase 3: Tasks generated (/tasks command)
+- [x] Phase 2: Task planning complete (/plan command - describe approach only)
+- [x] Phase 3: Tasks generated (/tasks command)
 - [ ] Phase 4: Implementation complete
 - [ ] Phase 5: Validation passed
 

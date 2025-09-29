@@ -8,7 +8,7 @@ Auto-generated from all feature plans. Last updated: 2025-09-24
 - N/A - Angular library package (002-our-design-system)
 - TypeScript 5.8 + Zod schema validation for DaisyUI-inspired design system components with runtime attribute warnings (002-compliance-design-systems)
 - Component schemas exported from packages/components providing single source of truth for prop validation across frameworks (002-compliance-design-systems)
-- TypeScript 5.x, Lit 3+ + Lit 3+, DaisyUI 4.12.10, Modern Basis tokens, theme-change (reference implementation) (003-create-a-theme)
+- TypeScript 5.x, Lit 3+ + Lit 3+, DaisyUI 5.1.25, Modern Basis tokens, theme-change (reference implementation) (003-create-a-theme)
 - localStorage for theme persistence (003-create-a-theme)
 
 ## Project Structure
