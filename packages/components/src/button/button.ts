@@ -1,33 +1,31 @@
 /**
  * Modern Button Component - Lit Web Component
- * Universal button component following constitutional requirements
+ * Fully portable button with embedded styles and semantic HTML
  */
 
 import { LitElement, html, nothing, type TemplateResult } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
-// import { classMap } from 'lit/directives/class-map.js';
-// import { ifDefined } from 'lit/directives/if-defined.js';
+import { customElement, property } from 'lit/decorators.js';
 import { BUTTON_DEFAULTS, validateButtonAccessibility } from '@modern-basis/tokens';
 import type { ButtonVariant, ButtonSize, ButtonStyle, ButtonModifier } from './types.js';
+import { buttonStyles } from './button.styles.js';
 
 /**
- * A universal button component that works across frameworks
- * 
+ * A truly portable button component with Shadow DOM and semantic HTML
+ *
  * @element modern-button
  * @fires click - Dispatched when button is clicked (unless disabled/loading)
  * @fires focus - Dispatched when button receives focus
  * @fires blur - Dispatched when button loses focus
- * 
+ *
  * @slot - Default slot for button content
  * @slot icon-start - Slot for icon before button text
  * @slot icon-end - Slot for icon after button text
+ *
+ * @csspart button - The native button element
  */
 @customElement('modern-button')
 export class ModernButton extends LitElement {
-  // Disable Shadow DOM to use DaisyUI classes from Light DOM
-  override createRenderRoot() {
-    return this;
-  }
+  static override styles = buttonStyles;
 
   /**
    * Button visual variant
@@ -86,23 +84,8 @@ export class ModernButton extends LitElement {
   @property({ type: String, attribute: 'aria-label' })
   ariaLabelText?: string;
 
-  /**
-   * Internal state for managing component lifecycle
-   */
-  @state()
-  private _isPressed = false;
-
   override connectedCallback() {
     super.connectedCallback();
-
-    // Set button role and attributes on the host element (Light DOM mode)
-    this.setAttribute('role', 'button');
-    this.setAttribute('tabindex', '0');
-
-    // Add event listeners - use capture phase to intercept before bubbling
-    this.addEventListener('click', this._handleClick, true);
-    this.addEventListener('keydown', this._handleKeyDown);
-    this.addEventListener('keyup', this._handleKeyUp);
 
     // Validate accessibility in development mode
     if (process.env.NODE_ENV !== 'production') {
@@ -144,144 +127,25 @@ export class ModernButton extends LitElement {
     }
   }
 
-  override disconnectedCallback() {
-    super.disconnectedCallback();
-    this.removeEventListener('click', this._handleClick, true);
-    this.removeEventListener('keydown', this._handleKeyDown);
-    this.removeEventListener('keyup', this._handleKeyUp);
-  }
-
-  private _handleKeyDown = (event: KeyboardEvent) => {
-    // Handle Enter and Space keys for accessibility
-    if (event.key === 'Enter' || event.key === ' ') {
-      if (event.key === ' ') {
-        event.preventDefault(); // Prevent page scroll
-      }
-      this._isPressed = true;
-    }
-  };
-
-  private _handleKeyUp = (event: KeyboardEvent) => {
-    // Trigger click on Enter and Space keys
-    if ((event.key === 'Enter' || event.key === ' ') && this._isPressed) {
-      this._isPressed = false;
-      if (!this.disabled && !this.loading) {
-        this._handleClick(event);
-      }
-    }
-  };
-
-  private _handleClick = (event: Event) => {
-    // If disabled or loading, prevent the click from doing anything
-    if (this.disabled || this.loading) {
-      event.preventDefault();
-      event.stopPropagation();
-      event.stopImmediatePropagation();
-      return;
-    }
-
-    // Otherwise let the click event bubble naturally
-    // Don't dispatch a new click event - that causes infinite recursion
-  };
-
-  // private _handleFocus = (event: FocusEvent) => {
-  //   const customEvent = new CustomEvent('focus', {
-  //     bubbles: true,
-  //     detail: { originalEvent: event },
-  //   });
-  //   this.dispatchEvent(customEvent);
-  // };
-
-  // private _handleBlur = (event: FocusEvent) => {
-  //   this._isPressed = false;
-  //   const customEvent = new CustomEvent('blur', {
-  //     bubbles: true,
-  //     detail: { originalEvent: event },
-  //   });
-  //   this.dispatchEvent(customEvent);
-  // };
-
-  /**
-   * Generate DaisyUI class string from component props
-   * Maps Modern Basis props to DaisyUI class names
-   */
-  private _generateDaisyUIClasses(): string {
-    const classes: string[] = ['btn'];
-
-    // Variant classes (btn-primary, btn-secondary, etc.)
-    if (this.variant && this.variant !== 'primary') {
-      classes.push(`btn-${this.variant}`);
-    }
-
-    // Style modifiers (btn-outline, btn-soft)
-    if (this.buttonStyle === 'outline') {
-      classes.push('btn-outline');
-    }
-    // Note: DaisyUI doesn't have btn-dash or btn-soft by default
-    // These will need custom CSS or DaisyUI plugin extensions
-
-    // Size classes (btn-xs, btn-sm, btn-lg)
-    if (this.size && this.size !== 'md') {
-      classes.push(`btn-${this.size}`);
-    }
-
-    // Modifier classes (btn-wide, btn-block, btn-square, btn-circle)
-    if (this.modifier) {
-      classes.push(`btn-${this.modifier}`);
-    }
-
-    // State classes
-    if (this.active) {
-      classes.push('btn-active');
-    }
-
-    if (this.disabled) {
-      classes.push('btn-disabled');
-    }
-
-    return classes.join(' ');
-  }
 
   override render(): TemplateResult {
-    // In Light DOM mode, we don't wrap with <button> - the custom element IS the button
-    // Just render the loading spinner if needed; text content comes from Light DOM children
     return html`
-      ${this.loading ? html`<span class="loading loading-spinner" aria-hidden="true"></span>` : nothing}
+      <button
+        part="button"
+        type=${this.type}
+        ?disabled=${this.disabled || this.loading}
+        aria-label=${this.ariaLabelText || nothing}
+        aria-busy=${this.loading ? 'true' : nothing}
+        aria-pressed=${this.active ? 'true' : nothing}
+      >
+        ${this.loading
+          ? html`<span class="loading-spinner" aria-hidden="true"></span>`
+          : nothing}
+        <slot name="icon-start"></slot>
+        <slot></slot>
+        <slot name="icon-end"></slot>
+      </button>
     `;
   }
 
-  override updated(changedProperties: Map<string, unknown>) {
-    super.updated(changedProperties);
-
-    // Update classes when properties change
-    const buttonClasses = this._generateDaisyUIClasses();
-    this.className = buttonClasses;
-
-    // Update ARIA attributes
-    if (this.ariaLabelText) {
-      this.setAttribute('aria-label', this.ariaLabelText);
-    } else {
-      this.removeAttribute('aria-label');
-    }
-
-    if (this.loading) {
-      this.setAttribute('aria-busy', 'true');
-    } else {
-      this.removeAttribute('aria-busy');
-    }
-
-    if (this.disabled) {
-      this.setAttribute('aria-disabled', 'true');
-      this.setAttribute('disabled', '');
-    } else {
-      this.removeAttribute('aria-disabled');
-      this.removeAttribute('disabled');
-    }
-
-    if (this.active) {
-      this.setAttribute('aria-pressed', 'true');
-    } else {
-      this.removeAttribute('aria-pressed');
-    }
-  }
 }

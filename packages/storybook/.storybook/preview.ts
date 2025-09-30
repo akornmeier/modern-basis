@@ -1,4 +1,5 @@
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
+import { within as withinShadow } from 'shadow-dom-testing-library';
 import type { Preview, WebComponentsRenderer } from '@storybook/web-components-vite';
 
 // Import web components FIRST
@@ -170,5 +171,11 @@ const preview: Preview = {
     },
   },
 };
+
+export type ShadowQueries = ReturnType<typeof withinShadow>;
+
+declare module 'storybook/internal/csf' {
+  interface Canvas extends ShadowQueries { }
+}
 
 export default preview;

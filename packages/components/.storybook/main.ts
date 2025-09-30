@@ -6,9 +6,11 @@ const config: StorybookConfig = {
     './*.stories.@(js|jsx|mjs|ts|tsx)'
   ],
   addons: [
+    '@storybook/addon-essentials',
     '@storybook/addon-a11y',
     '@storybook/addon-links',
     '@storybook/addon-themes',
+    '@storybook/addon-interactions',
     {
       name: '@storybook/addon-storysource',
       options: {

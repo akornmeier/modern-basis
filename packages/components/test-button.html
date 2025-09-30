@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Basis Button - Standalone Test</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .demo-section {
+      margin-bottom: 3rem;
+    }
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    h1 { color: #1a202c; }
+    h2 { color: #2d3748; margin-top: 2rem; }
+    p { color: #4a5568; }
+  </style>
+</head>
+<body>
+  <h1>🚀 Modern Basis Button Component</h1>
+  <p>Truly portable web component with Shadow DOM and embedded styles. <strong>Zero external dependencies!</strong></p>
+
+  <div class="demo-section">
+    <h2>Variants</h2>
+    <div class="button-grid">
+      <modern-button>Primary</modern-button>
+      <modern-button variant="secondary">Secondary</modern-button>
+      <modern-button variant="accent">Accent</modern-button>
+      <modern-button variant="neutral">Neutral</modern-button>
+      <modern-button variant="success">Success</modern-button>
+      <modern-button variant="warning">Warning</modern-button>
+      <modern-button variant="error">Error</modern-button>
+      <modern-button variant="info">Info</modern-button>
+      <modern-button variant="ghost">Ghost</modern-button>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <h2>Sizes</h2>
+    <div class="button-grid">
+      <modern-button size="xs">Extra Small</modern-button>
+      <modern-button size="sm">Small</modern-button>
+      <modern-button size="md">Medium</modern-button>
+      <modern-button size="lg">Large</modern-button>
+      <modern-button size="xl">Extra Large</modern-button>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <h2>Button Styles</h2>
+    <div class="button-grid">
+      <modern-button>Solid (Default)</modern-button>
+      <modern-button button-style="outline">Outline</modern-button>
+      <modern-button button-style="outline" variant="secondary">Outline Secondary</modern-button>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <h2>Modifiers</h2>
+    <div class="button-grid">
+      <modern-button modifier="wide">Wide Button</modern-button>
+      <modern-button modifier="block">Block Button</modern-button>
+      <modern-button modifier="square">🗑️</modern-button>
+      <modern-button modifier="circle">❤️</modern-button>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <h2>States</h2>
+    <div class="button-grid">
+      <modern-button>Normal</modern-button>
+      <modern-button active>Active</modern-button>
+      <modern-button disabled>Disabled</modern-button>
+      <modern-button loading>Loading</modern-button>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <h2>Accessibility (Icon-only with ARIA label)</h2>
+    <div class="button-grid">
+      <modern-button modifier="circle" aria-label="Delete item">🗑️</modern-button>
+      <modern-button modifier="square" aria-label="Edit item">✏️</modern-button>
+      <modern-button modifier="circle" aria-label="Favorite" variant="error">❤️</modern-button>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <h2>Semantic HTML Test</h2>
+    <p>Open DevTools and inspect the button. You'll see a real <code>&lt;button&gt;</code> element inside Shadow DOM!</p>
+    <modern-button id="inspect-me">Inspect Me!</modern-button>
+  </div>
+
+  <script type="module">
+    // Import the component
+    import './dist/index.js';
+
+    // Test interactivity
+    document.querySelectorAll('modern-button').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        if (!btn.hasAttribute('disabled') && !btn.hasAttribute('loading')) {
+          console.log('Button clicked:', btn.textContent || btn.getAttribute('aria-label'));
+        }
+      });
+    });
+
+    console.log('✅ Modern Basis button component loaded successfully!');
+    console.log('📦 Zero external CSS dependencies');
+    console.log('♿ Semantic <button> element in Shadow DOM');
+    console.log('🎨 Styles embedded in component');
+  </script>
+</body>
+</html>

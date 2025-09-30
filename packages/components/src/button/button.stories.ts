@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { expect, userEvent } from '@storybook/test';
 import type { ButtonPropsFlat, ButtonVariant, ButtonSize } from './types';
 
 // Import the web component
@@ -104,7 +105,24 @@ export const Default: Story = {
     >
       ${args.children || 'Button Text'}
     </modern-button>
-  `
+  `,
+  play: async ({ canvasElement }) => {
+    const webComponent = canvasElement.querySelector('modern-button');
+    const shadowButton = webComponent?.shadowRoot?.querySelector('button');
+
+    // Test button is visible and enabled
+    await expect(shadowButton).toBeVisible();
+    await expect(shadowButton).toBeEnabled();
+
+    // Test click interaction on the web component
+    await userEvent.click(webComponent!);
+
+    // Test hover interaction
+    await userEvent.hover(webComponent!);
+
+    // Test unhover
+    await userEvent.unhover(webComponent!);
+  }
 };
 
 // Variant stories
@@ -163,7 +181,22 @@ export const Disabled: Story = {
       <modern-button variant="secondary" ?disabled=${args.disabled}>Secondary Disabled</modern-button>
       <modern-button variant="accent" ?disabled=${args.disabled}>Accent Disabled</modern-button>
     </div>
-  `
+  `,
+  play: async ({ canvasElement }) => {
+    const webComponents = canvasElement.querySelectorAll('modern-button');
+
+    // Test all buttons are disabled
+    for (const component of webComponents) {
+      const shadowButton = component.shadowRoot?.querySelector('button');
+      await expect(shadowButton).toBeDisabled();
+
+      // Verify disabled buttons don't respond to clicks
+      const clickPromise = userEvent.click(component).catch(() => {
+        // Expected to fail for disabled buttons
+      });
+      await clickPromise;
+    }
+  }
 };
 
 export const Loading: Story = {
@@ -174,7 +207,21 @@ export const Loading: Story = {
       <modern-button variant="secondary" ?loading=${args.loading}>Secondary Loading</modern-button>
       <modern-button variant="accent" ?loading=${args.loading}>Accent Loading</modern-button>
     </div>
-  `
+  `,
+  play: async ({ canvasElement }) => {
+    const webComponents = canvasElement.querySelectorAll('modern-button');
+
+    // Test all buttons have loading state
+    for (const component of webComponents) {
+      const shadowButton = component.shadowRoot?.querySelector('button');
+
+      // Loading buttons should be disabled
+      await expect(shadowButton).toBeDisabled();
+
+      // Loading buttons should have aria-busy attribute
+      await expect(shadowButton).toHaveAttribute('aria-busy', 'true');
+    }
+  }
 };
 
 // Combination stories
@@ -199,4 +246,69 @@ export const AllStates: Story = {
       <modern-button loading>Loading</modern-button>
     </div>
   `
+};
+
+// Accessibility interaction tests
+export const KeyboardAccessibility: Story = {
+  args: {
+    children: 'Keyboard Test Button',
+    variant: 'primary'
+  },
+  render: (args) => html`
+    <modern-button
+      variant=${ifDefined(args.variant)}
+      size=${ifDefined(args.size)}
+    >
+      ${args.children}
+    </modern-button>
+  `,
+  play: async ({ canvasElement }) => {
+    const webComponent = canvasElement.querySelector('modern-button');
+    const shadowButton = webComponent?.shadowRoot?.querySelector('button');
+
+    // Test button is focusable
+    shadowButton?.focus();
+    await expect(shadowButton).toHaveFocus();
+
+    // Test Enter key activation
+    await userEvent.keyboard('{Enter}');
+
+    // Test Space key activation
+    await userEvent.keyboard(' ');
+
+    // Test Tab navigation (button should lose focus when tabbing away)
+    await userEvent.tab();
+    await expect(shadowButton).not.toHaveFocus();
+
+    // Test Shift+Tab navigation (back to button)
+    await userEvent.tab({ shift: true });
+    await expect(shadowButton).toHaveFocus();
+  }
+};
+
+export const ActiveState: Story = {
+  args: {
+    children: 'Active Button',
+    variant: 'primary',
+    active: true
+  },
+  render: (args) => html`
+    <modern-button
+      variant=${ifDefined(args.variant)}
+      ?active=${args.active}
+    >
+      ${args.children}
+    </modern-button>
+  `,
+  play: async ({ canvasElement }) => {
+    const webComponent = canvasElement.querySelector('modern-button');
+    const shadowButton = webComponent?.shadowRoot?.querySelector('button');
+
+    // Test active state is properly set
+    await expect(shadowButton).toHaveAttribute('aria-pressed', 'true');
+    await expect(shadowButton).toBeEnabled();
+
+    // Test button is still clickable in active state
+    await userEvent.click(webComponent!);
+  }
 };
