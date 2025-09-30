@@ -1,0 +1,16 @@
+<!-- Tailwind CSS Play CDN for Storybook stories -->
+<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<style>
+  /* Base styles for document */
+  @layer base {
+  :root, [data-theme] {
+    background-color: var(--color-base-100)!important;
+    color: var(--color-base-content)!important;
+  }
+}
+
+  /* IMPORTANT: Our custom theme CSS will be injected by preview.ts AFTER this
+     and will override DaisyUI's default theme colors while keeping component styles */
+</style>

@@ -91,7 +91,7 @@ packages/
 **File**: `packages/components/.storybook/main.ts`
 **Action**: Create configuration using contract `contracts/storybook-main-config.ts`:
 - Framework: `@storybook/web-components-vite`
-- Stories pattern: `../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)`
+- Stories pattern: `../src/**/*.stories.@(js|jsx|mjs|ts|tsx)` (co-located with components)
 - Addons: themes, a11y, docs, links
 - Enable autodocs: `tag`
 
@@ -128,7 +128,7 @@ packages/
 **File**: `packages/angular/.storybook/main.ts`
 **Action**: Create configuration using contract `contracts/storybook-main-config.ts`:
 - Framework: `@storybook/angular` with enableIvy: true
-- Stories pattern: `../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)`
+- Stories pattern: `../src/**/*.stories.@(js|jsx|mjs|ts|tsx)` (co-located with components)
 - Addons: themes, a11y, docs (no test-runner)
 - Enable autodocs: `tag`
 
@@ -164,7 +164,7 @@ packages/
 **File**: `packages/vue/.storybook/main.ts`
 **Action**: Create configuration using contract `contracts/storybook-main-config.ts`:
 - Framework: `@storybook/vue3-vite`
-- Stories pattern: `../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)`
+- Stories pattern: `../src/**/*.stories.@(js|jsx|mjs|ts|tsx)` (co-located with components)
 - Addons: themes, a11y, docs (no test-runner)
 - Enable autodocs: `tag`
 
@@ -197,7 +197,7 @@ packages/
 ## Phase 3.5: Migrate Button Component Stories
 
 ### T013 Create button stories for components package
-**File**: `packages/components/stories/button.stories.ts`
+**File**: `packages/components/src/button/button.stories.ts`
 **Action**: Adapt from `packages/storybook/stories/Button.stories.ts`:
 - Use `@storybook/web-components` types
 - Use Lit `html` template for render functions
@@ -211,7 +211,7 @@ packages/
 ---
 
 ### T014 Create button stories for angular package
-**File**: `packages/angular/stories/button.stories.ts`
+**File**: `packages/angular/src/components/button/button.stories.ts`
 **Action**: Create Angular-specific button stories:
 - Use `@storybook/angular` types
 - Import Angular ButtonComponent
@@ -224,7 +224,7 @@ packages/
 ---
 
 ### T015 Create button stories for vue package
-**File**: `packages/vue/stories/button.stories.ts`
+**File**: `packages/vue/src/components/button/button.stories.ts`
 **Action**: Create Vue-specific button stories:
 - Use `@storybook/vue3` types
 - Import Vue ButtonComponent
@@ -239,7 +239,7 @@ packages/
 ## Phase 3.6: Migrate ThemeSwitcher Component Stories
 
 ### T016 Create theme-switcher stories for components package
-**File**: `packages/components/stories/theme-switcher.stories.ts`
+**File**: `packages/components/src/theme-switcher/theme-switcher.stories.ts`
 **Action**: Adapt from `packages/storybook/stories/ThemeSwitcher.stories.ts`:
 - Use `@storybook/web-components` types
 - Use Lit `html` template for render functions
@@ -253,7 +253,7 @@ packages/
 ---
 
 ### T017 Create theme-switcher stories for angular package
-**File**: `packages/angular/stories/theme-switcher.stories.ts`
+**File**: `packages/angular/src/components/theme-switcher/theme-switcher.stories.ts`
 **Action**: Create Angular-specific theme-switcher stories:
 - Use `@storybook/angular` types
 - Import Angular ThemeSwitcherComponent
@@ -266,7 +266,7 @@ packages/
 ---
 
 ### T018 Create theme-switcher stories for vue package
-**File**: `packages/vue/stories/theme-switcher.stories.ts`
+**File**: `packages/vue/src/components/theme-switcher/theme-switcher.stories.ts`
 **Action**: Create Vue-specific theme-switcher stories:
 - Use `@storybook/vue3` types
 - Import Vue ThemeSwitcherComponent
