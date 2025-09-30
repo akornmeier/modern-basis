@@ -18,6 +18,14 @@ export interface ThemeConfig {
   ariaLabel?: string;
 }
 
+export interface ThemeSwitcherProps {
+  type?: ControllerType;
+  availableThemes?: ThemeId[];
+  defaultTheme?: ThemeId;
+  showLabels?: boolean;
+  showIcons?: boolean;
+}
+
 export const THEMES: Record<ThemeId, ThemeConfig> = {
   'modern-light': {
     label: 'Light',

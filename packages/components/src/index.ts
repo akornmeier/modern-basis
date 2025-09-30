@@ -3,6 +3,9 @@
  * Lit web components following constitutional requirements
  */
 
+// import { version } from '../package.json';
+
+
 // Export button component
 export { ModernButton } from './button/button.js';
 

@@ -83,7 +83,7 @@ describe('ModernButton Component', () => {
     });
 
     it('should reflect buttonStyle property', async () => {
-      const styles: ButtonStyle[] = ['solid', 'outline', 'dash', 'soft'];
+      const styles: ButtonStyle[] = ['solid', 'outline', 'ghost', 'link'];
 
       for (const buttonStyle of styles) {
         element.buttonStyle = buttonStyle;

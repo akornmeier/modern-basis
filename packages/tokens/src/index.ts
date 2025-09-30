@@ -28,3 +28,6 @@ export * from './utils';
 
 // Export token types
 export * from './types';
+
+// Export component types (single source of truth for component APIs)
+export * from './component-types';
